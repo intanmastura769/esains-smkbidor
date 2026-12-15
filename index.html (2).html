@@ -1,0 +1,3217 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Bersepadu e-Sains &amp; Ketua Panitia — Intan Mastura (SMK Bidor)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    body { background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 50%, #fdf4ff 100%); }
+
+    /* Kotak Standard Pembelajaran Kuning Berpetak seperti Rujukan */
+    .pbd-sp-grid-box {
+      background-color: #fef9c3;
+      background-image:
+        linear-gradient(to right, rgba(234, 179, 8, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(234, 179, 8, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 2.5px solid #eab308;
+      border-radius: 18px;
+      position: relative;
+      padding: 26px 16px 16px 16px;
+      margin-top: 14px;
+    }
+    .pbd-sp-badge {
+      position: absolute;
+      top: -15px;
+      left: 18px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 5px 16px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.35);
+      border: 2px solid #fef3c7;
+    }
+
+    /* Warna Tersendiri Setiap TP1 - TP6 & TD */
+    .tp-pill-1 { border: 2px solid #fb923c; background: #fff7ed; color: #c2410c; }
+    .tp-pill-1.active { background: #f97316; color: #fff; border-color: #9a3412; box-shadow: 0 2px 8px rgba(249,115,22,0.4); }
+
+    .tp-pill-2 { border: 2px solid #facc15; background: #fefce8; color: #a16207; }
+    .tp-pill-2.active { background: #eab308; color: #111827; border-color: #854d0e; box-shadow: 0 2px 8px rgba(234,179,8,0.4); }
+
+    .tp-pill-3 { border: 2px solid #4ade80; background: #f0fdf4; color: #15803d; }
+    .tp-pill-3.active { background: #22c55e; color: #fff; border-color: #166534; box-shadow: 0 2px 8px rgba(34,197,94,0.4); }
+
+    .tp-pill-4 { border: 2px solid #60a5fa; background: #eff6ff; color: #1d4ed8; }
+    .tp-pill-4.active { background: #3b82f6; color: #fff; border-color: #1e40af; box-shadow: 0 2px 8px rgba(59,130,246,0.4); }
+
+    .tp-pill-5 { border: 2px solid #2dd4bf; background: #f0fdfa; color: #0f766e; }
+    .tp-pill-5.active { background: #14b8a6; color: #fff; border-color: #115e59; box-shadow: 0 2px 8px rgba(20,184,166,0.4); }
+
+    .tp-pill-6 { border: 2px solid #a78bfa; background: #f5f3ff; color: #6d28d9; }
+    .tp-pill-6.active { background: #8b5cf6; color: #fff; border-color: #5b21b6; box-shadow: 0 2px 8px rgba(139,92,246,0.4); }
+
+    .tp-pill-td { border: 2px solid #fb7185; background: #fff1f2; color: #be123c; }
+    .tp-pill-td.active { background: #f43f5e; color: #fff; border-color: #9f1239; box-shadow: 0 2px 8px rgba(244,63,94,0.4); }
+
+    /* Galactic Reward Board */
+    .galactic-bg {
+      background: radial-gradient(circle at 15% 15%, #4c1d95 0%, #172554 55%, #090d24 100%);
+    }
+
+    /* Hide Bonus Column */
+    .hide-bonus .bonus-col { display: none !important; }
+
+    /* Print Styling A4 */
+    #print-area { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 9mm; }
+      body { background: #fff !important; }
+      .no-print { display: none !important; }
+      #print-area { display: block !important; width: 100%; color: #000; }
+      table.ptbl { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 9pt; }
+      table.ptbl th, table.ptbl td { border: 1px solid #1e293b; padding: 5px 7px; }
+      table.ptbl th { background: #e2e8f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      table.opr-tbl { width: 100%; border-collapse: collapse; font-size: 8.8pt; line-height: 1.32; }
+      table.opr-tbl th, table.opr-tbl td { border: 1.5px solid #0f172a; padding: 5px 8px; vertical-align: top; }
+      table.opr-tbl th { background: #1e3a8a !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .opr-banner { background: linear-gradient(90deg, #0f172a, #1d4ed8) !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex text-slate-900">
+
+  <!-- MOBILE OVERLAY -->
+  <div id="mobile-overlay" class="fixed inset-0 bg-slate-950/60 z-40 hidden lg:hidden no-print"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="w-72 bg-gradient-to-b from-slate-950 via-indigo-950 to-blue-950 text-white flex flex-col fixed lg:sticky top-0 h-screen z-50 border-r-4 border-amber-400 transition-transform -translate-x-full lg:translate-x-0 no-print">
+    <div class="p-4 border-b border-white/15 flex items-center gap-3 bg-black/25">
+      <div class="w-12 h-12 rounded-full bg-white border-2 border-amber-400 flex items-center justify-center shrink-0 shadow-lg">
+        <svg viewBox="0 0 200 200" class="w-10 h-10">
+          <circle cx="100" cy="100" r="94" fill="#facc15" stroke="#111827" stroke-width="5"/>
+          <circle cx="100" cy="100" r="66" fill="#ffffff" stroke="#111827" stroke-width="4"/>
+          <path d="M56,52 L144,52 L144,104 C144,132 100,150 100,150 C100,150 56,132 56,104 Z" fill="#1d4ed8"/>
+          <circle cx="100" cy="104" r="16" fill="none" stroke="#facc15" stroke-width="6"/>
+        </svg>
+      </div>
+      <div>
+        <div class="font-black text-base bg-gradient-to-r from-amber-300 to-cyan-300 bg-clip-text text-transparent leading-tight">e-Sains &amp; Panitia</div>
+        <div class="text-[11px] font-bold text-slate-300 tracking-wider uppercase">SMK BIDOR • PERAK</div>
+      </div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto p-3 space-y-1.5">
+      <div class="text-[10px] font-black uppercase tracking-wider text-sky-300 px-3 pt-1 pb-1">Modul Pengurusan Utama</div>
+      <button type="button" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 shadow-md">
+        <span>🏠</span> Dashboard Utama
+      </button>
+      <button type="button" data-nav="kehadiran" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/10">
+        <span>📋</span> Rekod Kehadiran
+      </button>
+      <button type="button" data-nav="reward" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/10">
+        <span>💎</span> Reward Board (Galactic)
+      </button>
+      <button type="button" data-nav="pbd" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/10">
+        <span>📊</span> Rekod PBD
+      </button>
+      <button type="button" data-nav="exam" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/10">
+        <span>🎓</span> Peperiksaan
+      </button>
+      <button type="button" data-nav="latihan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/10">
+        <span>📝</span> Semakan Latihan
+      </button>
+      <button type="button" data-nav="pdpc" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/10">
+        <span>📚</span> Bahan PdPc &amp; Digital
+      </button>
+      <button type="button" data-nav="panitia" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/10">
+        <span>🏛️</span> Pengurusan Panitia Sains
+      </button>
+      <div class="text-[10px] font-black uppercase tracking-wider text-sky-300 px-3 pt-3 pb-1">Konfigurasi Kelas</div>
+      <button type="button" data-nav="murid" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/10">
+        <span>🧑‍🎓</span> Pengurusan Murid
+      </button>
+    </nav>
+
+    <div class="p-3.5 border-t border-white/15 bg-black/30 text-xs">
+      <div class="font-black text-amber-300 leading-snug">INTAN MASTURA BINTI ABU HASSAN</div>
+      <div class="text-sky-200 font-semibold mt-0.5">Ketua Panitia &amp; Guru Sains</div>
+    </div>
+  </aside>
+
+  <!-- WORKSPACE -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- TOPBAR -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-2 border-indigo-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm no-print">
+      <div class="flex items-center gap-3">
+        <button type="button" id="btn-open-menu" class="lg:hidden bg-indigo-900 text-amber-300 px-3 py-2 rounded-xl font-black text-base">☰</button>
+        <div>
+          <h1 id="topbar-title" class="text-base sm:text-lg font-black text-indigo-950">Dashboard Utama</h1>
+          <p class="text-xs font-bold text-slate-600">
+            SMK Bidor • <span class="text-rose-700 font-extrabold">INTAN MASTURA BINTI ABU HASSAN</span> • <span id="topbar-year-badge" class="text-indigo-700 font-black">Sesi 2027</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="cloud-status-badge" class="flex items-center gap-1.5 bg-sky-100 border border-sky-400 px-2.5 py-1 rounded-xl text-[11px] font-black text-sky-900">
+          <span>☁️</span> <span id="cloud-status-text">Google Cloud Sedia</span>
+        </div>
+        <button type="button" id="btn-pull-cloud" class="bg-cyan-600 hover:bg-cyan-700 text-white px-2.5 py-1.5 rounded-xl text-xs font-extrabold shadow" title="Tarik data terkini dari Google Sheet">🔄 Tarik Cloud</button>
+        <button type="button" id="btn-push-cloud" class="bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1.5 rounded-xl text-xs font-extrabold shadow" title="Hantar semua rekod ke Google Sheet">☁️ Simpan Cloud</button>
+        <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-400 px-2.5 py-1 rounded-xl text-xs font-black text-amber-950">
+          <span>📅 Tahun:</span>
+          <select id="sel-year" class="bg-white border border-amber-500 rounded-lg px-2 py-0.5 font-black text-indigo-950"></select>
+          <button type="button" id="btn-promote" class="bg-purple-700 hover:bg-purple-800 text-white px-2.5 py-1 rounded-lg font-extrabold text-[11px] shadow">🚀 Naik Kelas (T4→T5)</button>
+        </div>
+        <button type="button" id="btn-export-json" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold shadow">📤 JSON</button>
+        <input type="file" id="inp-import-json" accept=".json" class="hidden" />
+        <button type="button" id="btn-import-json" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold shadow">📥 Import</button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-5 no-print">
+
+      <!-- ==================== 1. DASHBOARD UTAMA ==================== -->
+      <section id="view-dashboard" class="mod-section space-y-5">
+        <div class="bg-gradient-to-r from-indigo-950 via-blue-800 to-purple-800 border-2 border-amber-400 rounded-2xl p-5 text-white flex flex-wrap items-center justify-between gap-4 shadow-lg">
+          <div>
+            <div class="text-[11px] font-black uppercase tracking-widest text-cyan-300">PORTAL BERSEPADU GURU &amp; KETUA PANITIA • SMK BIDOR</div>
+            <div class="text-xl sm:text-2xl font-black text-amber-300 mt-1">👩‍🏫 INTAN MASTURA BINTI ABU HASSAN</div>
+            <div class="text-xs sm:text-sm font-bold text-blue-100 mt-0.5">Ketua Panitia Sains &amp; Guru Mata Pelajaran Sains • Sesi Akademik <span class="yr-label">2027</span></div>
+          </div>
+          <div class="bg-white/15 border border-amber-300/60 rounded-xl px-4 py-2.5 text-right">
+            <div class="text-[10px] font-extrabold uppercase text-amber-300">Bidang &amp; Subjek</div>
+            <div class="text-sm font-black">SAINS (KSSM &amp; KP2027) • T1 – T5</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div data-jump="murid" class="cursor-pointer bg-gradient-to-br from-blue-500 to-blue-700 text-white rounded-2xl p-4 shadow-md hover:-translate-y-1 transition">
+            <div class="text-xs font-extrabold opacity-90 flex justify-between"><span>🧑‍🎓 Jumlah Murid Aktif</span><span class="yr-label">2027</span></div>
+            <div id="dash-murid" class="text-3xl font-black my-1.5">34</div>
+            <div class="text-xs font-bold text-blue-100">5 Dedikasi (17) &amp; 5 Optimis (17)</div>
+          </div>
+          <div data-jump="kehadiran" class="cursor-pointer bg-gradient-to-br from-emerald-500 to-teal-700 text-white rounded-2xl p-4 shadow-md hover:-translate-y-1 transition">
+            <div class="text-xs font-extrabold opacity-90 flex justify-between"><span>📋 Kehadiran Harian</span><span>Sesi</span></div>
+            <div id="dash-att" class="text-3xl font-black my-1.5">100%</div>
+            <div id="dash-att-sub" class="text-xs font-bold text-emerald-100">0 Rekod Disimpan</div>
+          </div>
+          <div data-jump="pbd" class="cursor-pointer bg-gradient-to-br from-purple-500 to-indigo-700 text-white rounded-2xl p-4 shadow-md hover:-translate-y-1 transition">
+            <div class="text-xs font-extrabold opacity-90 flex justify-between"><span>📊 Purata PBD Semasa</span><span>KSSM</span></div>
+            <div id="dash-pbd" class="text-3xl font-black my-1.5">TP 4</div>
+            <div id="dash-pbd-sub" class="text-xs font-bold text-purple-100">0 Pentaksiran Direkod</div>
+          </div>
+          <div data-jump="panitia" class="cursor-pointer bg-gradient-to-br from-rose-500 to-pink-700 text-white rounded-2xl p-4 shadow-md hover:-translate-y-1 transition">
+            <div class="text-xs font-extrabold opacity-90 flex justify-between"><span>💰 Baki Kewangan PCG</span><span>Panitia</span></div>
+            <div id="dash-pcg" class="text-3xl font-black my-1.5">RM 0.00</div>
+            <div class="text-xs font-bold text-rose-100">Lejar Panitia Sains</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-white border-2 border-indigo-100 rounded-2xl p-5 shadow-sm">
+            <h2 class="text-base font-black text-indigo-950 mb-3">⚡ Pintasan Pantas Modul Portal</h2>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" data-jump="kehadiran" class="bg-slate-900 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold shadow">📋 Rekod Kehadiran</button>
+              <button type="button" data-jump="reward" class="bg-purple-700 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold shadow">💎 Galactic Reward Board</button>
+              <button type="button" data-jump="pbd" class="bg-blue-600 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold shadow">📊 Rekod PBD</button>
+              <button type="button" data-jump="exam" class="bg-rose-600 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold shadow">🎓 Peperiksaan</button>
+              <button type="button" data-jump="latihan" class="bg-amber-500 text-slate-950 px-4 py-2.5 rounded-xl text-xs font-extrabold shadow">📝 Semakan Latihan</button>
+              <button type="button" data-jump="pdpc" class="bg-cyan-600 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold shadow">📚 Bahan PdPc</button>
+              <button type="button" data-jump="panitia" class="bg-emerald-600 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold shadow">🏛️ Pengurusan Panitia Sains</button>
+            </div>
+          </div>
+          <div class="bg-white border-2 border-indigo-100 rounded-2xl p-5 shadow-sm">
+            <h2 class="text-base font-black text-indigo-950 mb-2">📅 Ringkasan Takwim Terdekat</h2>
+            <div id="dash-takwim-preview" class="space-y-2 text-xs text-slate-700"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. REKOD KEHADIRAN (TANPA WAKIL SEKOLAH) ==================== -->
+      <section id="view-kehadiran" class="mod-section hidden space-y-5">
+        <div class="bg-white border-2 border-indigo-100 rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b-2 border-indigo-50">
+            <div>
+              <h2 class="text-lg font-black text-indigo-950">📋 Rekod Kehadiran Harian — Sains (<span class="yr-label">2027</span>)</h2>
+              <p class="text-xs font-semibold text-slate-600">Pilihan status hanya <strong>Hadir</strong> &amp; <strong>Tidak Hadir</strong>. Murid wakil sekolah ditanda <strong>Hadir</strong> dan ditulis dalam lajur <strong>Catatan</strong>.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="att-all-hadir" class="bg-emerald-600 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">✅ Tanda Semua Hadir</button>
+              <button type="button" id="att-print" class="bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">🖨️ Cetak Laporan Kehadiran A4</button>
+              <button type="button" id="att-save" class="bg-blue-600 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">💾 Simpan Rekod</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Kelas</label>
+              <select id="att-kelas" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Tarikh</label>
+              <input type="date" id="att-tarikh" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Masa Mula</label>
+              <select id="att-mula" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold">
+                <option value="07:40">07:40 Pagi</option>
+                <option value="08:10">08:10 Pagi</option>
+                <option value="08:40">08:40 Pagi</option>
+                <option value="09:10">09:10 Pagi</option>
+                <option value="10:10">10:10 Pagi</option>
+                <option value="10:40">10:40 Pagi</option>
+                <option value="11:10">11:10 Pagi</option>
+                <option value="11:40">11:40 Pagi</option>
+                <option value="12:10">12:10 Tengah Hari</option>
+                <option value="12:40">12:40 Tengah Hari</option>
+                <option value="13:10">01:10 Petang</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Masa Tamat (Auto +1 Jam)</label>
+              <input type="text" id="att-tamat" value="08:40 Pagi" readonly class="w-full bg-indigo-50 border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-black text-indigo-900" />
+            </div>
+          </div>
+
+          <div id="att-stats" class="flex flex-wrap gap-2 mb-3 text-xs font-extrabold"></div>
+
+          <div class="overflow-x-auto border-2 border-indigo-100 rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-gradient-to-r from-indigo-950 to-blue-700 text-white text-xs uppercase">
+                  <th class="p-3 w-12 text-center">Bil</th>
+                  <th class="p-3">Nama Penuh Murid</th>
+                  <th class="p-3">No. IC</th>
+                  <th class="p-3 w-64">Status Kehadiran</th>
+                  <th class="p-3">Catatan (Wakil Sekolah / Sebab)</th>
+                </tr>
+              </thead>
+              <tbody id="att-tbody" class="text-sm divide-y divide-indigo-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white border-2 border-indigo-100 rounded-2xl p-5 shadow-sm">
+          <h3 class="text-base font-black text-indigo-950 mb-3">🗂️ Rekod Kehadiran Disimpan (<span class="yr-label">2027</span>)</h3>
+          <div class="overflow-x-auto border border-indigo-100 rounded-xl">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-800 text-white text-xs uppercase">
+                <tr><th class="p-2.5">Tarikh</th><th class="p-2.5">Kelas</th><th class="p-2.5">Masa</th><th class="p-2.5">Hadir</th><th class="p-2.5 text-right">Tindakan</th></tr>
+              </thead>
+              <tbody id="att-hist-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. REWARD BOARD: GALACTIC SCIENCE LAB ==================== -->
+      <section id="view-reward" class="mod-section hidden">
+        <div class="galactic-bg border-4 border-cyan-400 rounded-3xl p-5 text-white shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b-2 border-dashed border-cyan-400/40">
+            <div>
+              <div class="text-xs font-black tracking-widest text-amber-300 uppercase">GALACTIC SCIENCE LAB • SMK BIDOR (<span class="yr-label">2027</span>)</div>
+              <h2 class="text-2xl sm:text-3xl font-black">🚀 Reward Board <span class="text-cyan-300">Galaksi Sains</span></h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="rew-kelas" class="bg-slate-900 text-amber-300 border-2 border-cyan-400 rounded-xl px-3 py-2 text-sm font-black"></select>
+              <button type="button" id="rew-reset" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-2 rounded-xl text-xs font-extrabold">⚠️ Reset Kristal</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-5">
+            <button type="button" data-gtab="individu" class="gtab-btn bg-amber-400 text-slate-950 border-2 border-white px-4 py-2 rounded-xl text-xs font-black">💎 Ganjaran Individu</button>
+            <button type="button" data-gtab="skuad" class="gtab-btn bg-slate-900/90 text-cyan-200 border-2 border-cyan-400 px-4 py-2 rounded-xl text-xs font-black">🚀 Skuad Galaksi</button>
+            <button type="button" data-gtab="pengimbas" class="gtab-btn bg-slate-900/90 text-cyan-200 border-2 border-cyan-400 px-4 py-2 rounded-xl text-xs font-black">🔭 Pengimbas Kuantum</button>
+            <button type="button" data-gtab="timer" class="gtab-btn bg-slate-900/90 text-cyan-200 border-2 border-cyan-400 px-4 py-2 rounded-xl text-xs font-black">⏱️ Launch Timer</button>
+            <button type="button" data-gtab="podium" class="gtab-btn bg-slate-900/90 text-cyan-200 border-2 border-cyan-400 px-4 py-2 rounded-xl text-xs font-black">🏆 Podium Juara</button>
+          </div>
+
+          <div id="gview-individu" class="gview">
+            <div id="rew-ind-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+          </div>
+
+          <div id="gview-skuad" class="gview hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-white/10 p-3 rounded-xl">
+              <span class="text-xs font-bold text-cyan-200">Agih murid ke 4 Skuad Galaksi secara automatik atau tukar secara manual pada dropdown murid.</span>
+              <button type="button" id="rew-auto-squad" class="bg-amber-400 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black shadow">🔀 Auto Jana Skuad Galaksi</button>
+            </div>
+            <div id="rew-squad-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+          </div>
+
+          <div id="gview-pengimbas" class="gview hidden py-6 text-center">
+            <div class="max-w-lg mx-auto bg-slate-950/90 border-4 border-dashed border-amber-400 rounded-3xl p-7">
+              <div class="text-xs font-black tracking-widest text-cyan-300 uppercase">QUANTUM STUDENT SCANNER</div>
+              <div id="scan-name" class="text-2xl sm:text-3xl font-black text-amber-300 my-5">Klik Imbas Saintis</div>
+              <div id="scan-sub" class="text-xs text-sky-200 mb-5">Pemilihan rawak murid aktif kelas</div>
+              <div class="flex justify-center gap-3 flex-wrap">
+                <button type="button" id="btn-scan" class="bg-amber-400 text-slate-950 px-5 py-2.5 rounded-xl text-sm font-black shadow">🔭 Imbas Murid</button>
+                <button type="button" id="btn-scan-award" disabled class="bg-emerald-500 disabled:opacity-40 text-white px-5 py-2.5 rounded-xl text-sm font-black shadow">💎 Anugerah +3 Kristal</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="gview-timer" class="gview hidden py-6 text-center">
+            <div class="max-w-xl mx-auto bg-slate-950/90 border-2 border-cyan-400 rounded-3xl p-6">
+              <div class="text-xs font-black tracking-widest text-amber-300 uppercase">🚀 Mission Countdown Timer</div>
+              <div id="timer-status" class="text-sm font-extrabold text-cyan-300 mt-1">Ready for Launch</div>
+
+              <div class="flex flex-wrap justify-center gap-2 my-4">
+                <button type="button" data-min="1" class="t-preset bg-amber-400 text-slate-950 px-3 py-1.5 rounded-xl text-xs font-black">1 Min</button>
+                <button type="button" data-min="3" class="t-preset bg-amber-400 text-slate-950 px-3 py-1.5 rounded-xl text-xs font-black">3 Mins</button>
+                <button type="button" data-min="5" class="t-preset bg-amber-400 text-slate-950 px-3 py-1.5 rounded-xl text-xs font-black">5 Mins</button>
+                <button type="button" data-min="10" class="t-preset bg-amber-400 text-slate-950 px-3 py-1.5 rounded-xl text-xs font-black">10 Mins</button>
+                <input type="number" id="t-custom" min="1" max="60" value="2" class="w-16 text-center text-slate-950 font-black rounded-xl px-2 py-1 text-xs" />
+                <button type="button" id="t-set-custom" class="bg-purple-600 text-white px-3 py-1.5 rounded-xl text-xs font-black">Set Custom</button>
+              </div>
+
+              <div id="timer-display" class="font-mono text-6xl sm:text-7xl font-black text-cyan-300 my-4 tracking-wider">03:00</div>
+
+              <div class="flex flex-wrap justify-center gap-3">
+                <button type="button" id="t-start" class="bg-emerald-500 hover:bg-emerald-600 text-white px-5 py-2.5 rounded-xl text-sm font-black shadow">▶️ Start Launch</button>
+                <button type="button" id="t-pause" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-5 py-2.5 rounded-xl text-sm font-black shadow">⏸️ Pause</button>
+                <button type="button" id="t-reset" class="bg-rose-600 hover:bg-rose-700 text-white px-5 py-2.5 rounded-xl text-sm font-black shadow">⏹️ Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="gview-podium" class="gview hidden space-y-4">
+            <div id="podium-top3" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+            <div id="podium-list" class="bg-slate-950/80 border border-cyan-400/50 rounded-2xl p-4 space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. REKOD PBD ==================== -->
+      <section id="view-pbd" class="mod-section hidden space-y-5">
+        <div class="bg-[#fffdf5] border-2 border-amber-300 rounded-3xl p-5 shadow-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-4">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-800 mb-1">Tarikh</label>
+              <input type="date" id="pbd-tarikh" class="w-full bg-white border-2 border-sky-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:border-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-800 mb-1">Subjek</label>
+              <select id="pbd-subjek" class="w-full bg-white border-2 border-sky-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:border-blue-500">
+                <option value="SAINS TINGKATAN 5">SAINS TINGKATAN 5</option>
+                <option value="SAINS TINGKATAN 4">SAINS TINGKATAN 4</option>
+                <option value="SAINS TINGKATAN 1">SAINS TINGKATAN 1</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-800 mb-1">Standard Kandungan</label>
+              <select id="pbd-sk" class="w-full bg-white border-2 border-sky-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:border-blue-500"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-800 mb-1">Kemahiran</label>
+              <select id="pbd-kemahiran" class="w-full bg-white border-2 border-sky-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:border-blue-500">
+                <option value="Pengetahuan">Pengetahuan</option>
+                <option value="Kemahiran Saintifik (KPS)">Kemahiran Saintifik (KPS)</option>
+                <option value="Amalan Saintifik & Nilai Murni">Amalan Saintifik &amp; Nilai Murni</option>
+                <option value="Projek / STEM">Projek / STEM</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-800 mb-1">Kelas</label>
+              <select id="pbd-kelas" class="w-full bg-white border-2 border-sky-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:border-blue-500"></select>
+            </div>
+          </div>
+
+          <div class="pbd-sp-grid-box mb-4">
+            <span class="pbd-sp-badge">Standard Pembelajaran</span>
+            <div id="pbd-sp-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-sky-50/90 border-2 border-dashed border-sky-300 rounded-2xl px-4 py-3 mb-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm font-black text-indigo-950 mr-1">Pilih semua:</span>
+              <button type="button" data-tp="TP 1" class="pbd-bulk-tp tp-pill-1 active px-3.5 py-1.5 rounded-xl text-xs font-black">TP 1</button>
+              <button type="button" data-tp="TP 2" class="pbd-bulk-tp tp-pill-2 active px-3.5 py-1.5 rounded-xl text-xs font-black">TP 2</button>
+              <button type="button" data-tp="TP 3" class="pbd-bulk-tp tp-pill-3 active px-3.5 py-1.5 rounded-xl text-xs font-black">TP 3</button>
+              <button type="button" data-tp="TP 4" class="pbd-bulk-tp tp-pill-4 active px-3.5 py-1.5 rounded-xl text-xs font-black">TP 4</button>
+              <button type="button" data-tp="TP 5" class="pbd-bulk-tp tp-pill-5 active px-3.5 py-1.5 rounded-xl text-xs font-black">TP 5</button>
+              <button type="button" data-tp="TP 6" class="pbd-bulk-tp tp-pill-6 active px-3.5 py-1.5 rounded-xl text-xs font-black">TP 6</button>
+              <button type="button" data-tp="TD" class="pbd-bulk-tp tp-pill-td active px-3.5 py-1.5 rounded-xl text-xs font-black">TD</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="pbd-print" class="bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">🖨️ Cetak Pelaporan PBD A4</button>
+              <button type="button" id="pbd-save" class="bg-blue-600 text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow">💾 Simpan Pentaksiran PBD</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto bg-white border-2 border-amber-200 rounded-2xl">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-indigo-950 text-white text-xs uppercase">
+                  <th class="p-3 w-12 text-center">Bil</th>
+                  <th class="p-3">Nama Penuh Murid</th>
+                  <th class="p-3">Tahap Penguasaan (TP 1 – TP 6 / TD)</th>
+                </tr>
+              </thead>
+              <tbody id="pbd-tbody" class="text-sm divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white border-2 border-indigo-100 rounded-2xl p-5 shadow-sm">
+          <h3 class="text-base font-black text-indigo-950 mb-3">🗂️ Rekod PBD Disimpan (<span class="yr-label">2027</span>)</h3>
+          <div class="overflow-x-auto border border-indigo-100 rounded-xl">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-800 text-white text-xs uppercase">
+                <tr><th class="p-2.5">Tarikh</th><th class="p-2.5">Subjek</th><th class="p-2.5">SK</th><th class="p-2.5">Kemahiran</th><th class="p-2.5">Kelas</th><th class="p-2.5 text-right">Tindakan</th></tr>
+              </thead>
+              <tbody id="pbd-hist-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. PEPERIKSAAN ==================== -->
+      <section id="view-exam" class="mod-section hidden space-y-5">
+        <div class="bg-white border-2 border-indigo-100 rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b-2 border-indigo-50">
+            <div>
+              <h2 class="text-lg font-black text-indigo-950">🎓 Rekod Markah Peperiksaan &amp; Bonus Manual (<span class="yr-label">2027</span>)</h2>
+              <p class="text-xs font-semibold text-slate-600">Markah Bonus diisi secara manual oleh guru dan boleh disembunyikan/dipaparkan pada jadual serta cetakan A4.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-toggle-bonus" class="bg-purple-700 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">👁️ Sembunyikan Markah Bonus</button>
+              <button type="button" id="exam-print" class="bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">🖨️ Cetak Slip Peperiksaan A4</button>
+              <button type="button" id="exam-save" class="bg-blue-600 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">💾 Simpan Markah</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Kelas</label>
+              <select id="exam-kelas" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Jenis Peperiksaan</label>
+              <select id="exam-jenis" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold">
+                <option value="Ujian Sumatif 1 (UP1)">Ujian Sumatif 1 (UP1)</option>
+                <option value="Peperiksaan Pertengahan Tahun (PPT)">Peperiksaan Pertengahan Tahun (PPT)</option>
+                <option value="Peperiksaan Percubaan SPM">Peperiksaan Percubaan SPM</option>
+                <option value="Peperiksaan Akhir Sesi (UASA)">Peperiksaan Akhir Sesi (UASA)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Tarikh Ujian</label>
+              <input type="date" id="exam-tarikh" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold" />
+            </div>
+          </div>
+
+          <div id="exam-table-wrap" class="overflow-x-auto border-2 border-indigo-100 rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-gradient-to-r from-indigo-950 to-blue-700 text-white text-xs uppercase">
+                  <th class="p-3 w-12 text-center">Bil</th>
+                  <th class="p-3">Nama Penuh Murid</th>
+                  <th class="p-3 w-32 text-center">Markah Asal (%)</th>
+                  <th class="p-3 w-32 text-center bonus-col">Markah Bonus</th>
+                  <th class="p-3 w-32 text-center">Jumlah Akhir</th>
+                  <th class="p-3 w-24 text-center">Gred</th>
+                </tr>
+              </thead>
+              <tbody id="exam-tbody" class="text-sm divide-y divide-indigo-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. SEMAKAN LATIHAN ==================== -->
+      <section id="view-latihan" class="mod-section hidden space-y-5">
+        <div class="bg-white border-2 border-indigo-100 rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b-2 border-indigo-50">
+            <div>
+              <h2 class="text-lg font-black text-indigo-950">📝 Semakan Buku Latihan &amp; Tugasan Murid (<span class="yr-label">2027</span>)</h2>
+              <p class="text-xs font-semibold text-slate-600">Rekod penghantaran latihan mengikut topik atau modul Sains.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="lat-all-hantar" class="bg-emerald-600 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">✅ Semua Hantar &amp; Lengkap</button>
+              <button type="button" id="lat-print" class="bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">🖨️ Cetak Semakan A4</button>
+              <button type="button" id="lat-save" class="bg-blue-600 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">💾 Simpan Rekod</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Kelas</label>
+              <select id="lat-kelas" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Tajuk Latihan / Modul</label>
+              <input type="text" id="lat-tajuk" value="Latihan Pengukuhan Bab 1" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Tarikh Semakan</label>
+              <input type="date" id="lat-tarikh" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold" />
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border-2 border-indigo-100 rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-indigo-950 text-white text-xs uppercase">
+                  <th class="p-3 w-12 text-center">Bil</th>
+                  <th class="p-3">Nama Penuh Murid</th>
+                  <th class="p-3 w-56">Status Penghantaran</th>
+                  <th class="p-3">Catatan Guru</th>
+                </tr>
+              </thead>
+              <tbody id="lat-tbody" class="text-sm divide-y divide-indigo-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. BAHAN PDPC & SUMBER DIGITAL ==================== -->
+      <section id="view-pdpc" class="mod-section hidden space-y-5">
+        <div class="bg-white border-2 border-indigo-100 rounded-2xl p-5 shadow-sm">
+          <h2 class="text-lg font-black text-indigo-950 mb-3">📚 Tambah &amp; Muat Naik Bahan PdPc / Sumber Digital</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-3">
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Tajuk Bahan / Bab</label>
+              <input type="text" id="pdpc-tajuk" placeholder="Cth: Slide Bab 1 Mikroorganisma" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Tingkatan</label>
+              <select id="pdpc-ting" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold">
+                <option value="Tingkatan 5">Tingkatan 5</option>
+                <option value="Tingkatan 4">Tingkatan 4</option>
+                <option value="Tingkatan 1">Tingkatan 1</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Kategori</label>
+              <select id="pdpc-jenis" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold">
+                <option value="Slide Pembentangan">🖥️ Slide Pembentangan</option>
+                <option value="Lembaran Kerja / Modul">📄 Lembaran Kerja / Modul</option>
+                <option value="Pautan Digital (Quizizz/Wordwall/PhET)">🎮 Pautan Digital (Quizizz/Wordwall/PhET)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Muat Naik Fail (PDF/Word/PPT/Img)</label>
+              <input type="file" id="pdpc-file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,image/*,video/*" class="w-full border-2 border-indigo-200 rounded-xl px-2 py-1.5 text-xs font-bold bg-indigo-50/40" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Pautan URL (Pilihan)</label>
+              <input type="url" id="pdpc-url" placeholder="https://..." class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold" />
+            </div>
+          </div>
+          <button type="button" id="pdpc-add" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow">📤 Muat Naik &amp; Simpan Bahan PdPc</button>
+        </div>
+
+        <div class="bg-white border-2 border-indigo-100 rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-base font-black text-indigo-950">🗂️ Pustaka Bahan PdPc</h3>
+            <select id="pdpc-filter" class="border-2 border-indigo-200 rounded-xl px-3 py-1.5 text-xs font-bold">
+              <option value="ALL">Semua Tingkatan</option>
+              <option value="Tingkatan 5">Tingkatan 5</option>
+              <option value="Tingkatan 4">Tingkatan 4</option>
+              <option value="Tingkatan 1">Tingkatan 1</option>
+            </select>
+          </div>
+          <div id="pdpc-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. PENGURUSAN PANITIA SAINS (7 SUB-TAB) ==================== -->
+      <section id="view-panitia" class="mod-section hidden space-y-5">
+        <div class="bg-gradient-to-r from-indigo-950 to-purple-900 border-2 border-amber-400 rounded-2xl p-5 text-white shadow">
+          <div class="text-xs font-black tracking-widest text-amber-300 uppercase">FAIL INDUK KETUA PANITIA SAINS • SMK BIDOR (<span class="yr-label">2027</span>)</div>
+          <h2 class="text-xl font-black mt-0.5">🏛️ Pengurusan Panitia Sains — INTAN MASTURA BINTI ABU HASSAN</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-ptab="fail" class="ptab-btn bg-indigo-950 text-amber-300 px-3.5 py-2 rounded-xl text-xs font-black shadow">📁 1. Fail Induk &amp; RPT</button>
+          <button type="button" data-ptab="hc" class="ptab-btn bg-white text-indigo-950 border border-indigo-200 px-3.5 py-2 rounded-xl text-xs font-black">📈 2. Headcount &amp; Analisis</button>
+          <button type="button" data-ptab="dp" class="ptab-btn bg-white text-indigo-950 border border-indigo-200 px-3.5 py-2 rounded-xl text-xs font-black">🗣️ 3. Dialog Prestasi</button>
+          <button type="button" data-ptab="takwim" class="ptab-btn bg-white text-indigo-950 border border-indigo-200 px-3.5 py-2 rounded-xl text-xs font-black">📅 4. Takwim Panitia</button>
+          <button type="button" data-ptab="minit" class="ptab-btn bg-white text-indigo-950 border border-indigo-200 px-3.5 py-2 rounded-xl text-xs font-black">📝 5. Minit Mesyuarat (Bil. 1–4)</button>
+          <button type="button" data-ptab="kewangan" class="ptab-btn bg-white text-indigo-950 border border-indigo-200 px-3.5 py-2 rounded-xl text-xs font-black">💰 6. Kewangan PCG</button>
+          <button type="button" data-ptab="plc" class="ptab-btn bg-white text-indigo-950 border border-indigo-200 px-3.5 py-2 rounded-xl text-xs font-black">🤝 7. Laporan PLC (OPR)</button>
+        </div>
+
+        <!-- 8.1 Fail Induk -->
+        <div id="pview-fail" class="pview bg-white border-2 border-indigo-100 rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-black text-indigo-950">📁 Fail Induk Panitia, Carta Organisasi, DSKP &amp; RPT</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input type="text" id="pan-doc-tajuk" placeholder="Nama Fail / RPT / DSKP" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold" />
+            <select id="pan-doc-kat" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold">
+              <option value="Carta Organisasi & Takwim">Carta Organisasi &amp; Takwim</option>
+              <option value="DSKP & RPT Sains">DSKP &amp; RPT Sains</option>
+              <option value="Jadual Waktu & Pencerapan">Jadual Waktu &amp; Pencerapan</option>
+              <option value="Surat Pekeliling Ikhtisas">Surat Pekeliling Ikhtisas</option>
+            </select>
+            <input type="file" id="pan-doc-file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,image/*" class="border-2 border-indigo-200 rounded-xl px-2 py-1.5 text-xs font-bold bg-indigo-50/40" />
+            <button type="button" id="pan-doc-add" class="bg-blue-600 text-white rounded-xl px-4 py-2 text-xs font-extrabold shadow">📤 Muat Naik Dokumen Fail</button>
+          </div>
+          <div id="pan-doc-list" class="space-y-2"></div>
+        </div>
+
+        <!-- 8.2 Headcount -->
+        <div id="pview-hc" class="pview hidden bg-white border-2 border-indigo-100 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-black text-indigo-950">📈 Headcount (TOV, OTR1, OTR2, ETR) &amp; Import Excel/CSV</h3>
+              <p class="text-xs text-slate-600 font-semibold">Muat naik fail keputusan Excel/CSV atau masukkan rekod TOV–ETR mengikut tingkatan.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <input type="file" id="hc-import-file" accept=".xlsx,.xls,.csv" class="hidden" />
+              <button type="button" id="btn-hc-import" class="bg-emerald-600 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">📥 Import Fail Excel/CSV</button>
+              <button type="button" id="btn-hc-print" class="bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">🖨️ Cetak Headcount A4</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
+            <select id="hc-ting" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs font-bold">
+              <option value="Tingkatan 5">Tingkatan 5</option>
+              <option value="Tingkatan 4">Tingkatan 4</option>
+              <option value="Tingkatan 3">Tingkatan 3</option>
+              <option value="Tingkatan 2">Tingkatan 2</option>
+              <option value="Tingkatan 1">Tingkatan 1</option>
+            </select>
+            <input type="number" id="hc-tov" placeholder="TOV GPMP" step="0.01" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs font-bold" />
+            <input type="number" id="hc-otr1" placeholder="OTR1 GPMP" step="0.01" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs font-bold" />
+            <input type="number" id="hc-otr2" placeholder="OTR2 GPMP" step="0.01" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs font-bold" />
+            <input type="number" id="hc-etr" placeholder="ETR GPMP" step="0.01" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs font-bold" />
+            <button type="button" id="hc-add" class="bg-blue-600 text-white rounded-xl px-3 py-2 text-xs font-extrabold">+ Simpan HC</button>
+          </div>
+          <div class="overflow-x-auto border border-indigo-100 rounded-xl">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-indigo-950 text-white text-xs uppercase">
+                <tr><th class="p-2.5">Tingkatan / Sumber</th><th class="p-2.5">TOV</th><th class="p-2.5">OTR 1</th><th class="p-2.5">OTR 2</th><th class="p-2.5">ETR</th><th class="p-2.5 text-right">Tindakan</th></tr>
+              </thead>
+              <tbody id="hc-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 8.3 Dialog Prestasi -->
+        <div id="pview-dp" class="pview hidden bg-white border-2 border-indigo-100 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-black text-indigo-950">🗣️ Rekod Dialog Prestasi &amp; Kanvas Intervensi</h3>
+            <button type="button" id="dp-print" class="bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">🖨️ Cetak Dialog Prestasi A4</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" id="dp-tajuk" placeholder="Siri Dialog Prestasi (Cth: DP Bil. 1/2027 - Analisis PPT)" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold" />
+            <input type="text" id="dp-isu" placeholder="Isu Utama / Jurang Prestasi (Near Miss Lulus / Cemerlang)" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold" />
+            <input type="text" id="dp-punca" placeholder="Punca Masalah Dikenal Pasti" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold" />
+            <input type="text" id="dp-intervensi" placeholder="Pelan Intervensi & Tindakan Susulan" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold" />
+          </div>
+          <button type="button" id="dp-add" class="bg-purple-700 text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow">+ Simpan Rekod Dialog Prestasi</button>
+          <div id="dp-list" class="space-y-3"></div>
+        </div>
+
+        <!-- 8.4 Takwim Panitia -->
+        <div id="pview-takwim" class="pview hidden bg-white border-2 border-indigo-100 rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-black text-indigo-950">📅 Takwim &amp; Perancangan Program Panitia Sains</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input type="date" id="tak-tarikh" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold" />
+            <input type="text" id="tak-akt" placeholder="Nama Program / Bengkel / Mesyuarat" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold" />
+            <input type="text" id="tak-pic" value="Intan Mastura" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold" />
+            <button type="button" id="tak-add" class="bg-emerald-600 text-white rounded-xl px-4 py-2 text-xs font-extrabold">+ Tambah Takwim</button>
+          </div>
+          <div class="overflow-x-auto border border-indigo-100 rounded-xl">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-indigo-950 text-white text-xs uppercase">
+                <tr><th class="p-2.5">Tarikh</th><th class="p-2.5">Program / Aktiviti</th><th class="p-2.5">Penyelaras</th><th class="p-2.5">Status</th><th class="p-2.5 text-right">Tindakan</th></tr>
+              </thead>
+              <tbody id="tak-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 8.5 Minit Mesyuarat -->
+        <div id="pview-minit" class="pview hidden bg-white border-2 border-indigo-100 rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-black text-indigo-950">📝 Minit Mesyuarat Panitia Sains (Bil. 1 – Bil. 4)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+            <select id="min-bil" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold">
+              <option value="Mesyuarat Panitia Bil. 1">Mesyuarat Panitia Bil. 1</option>
+              <option value="Mesyuarat Panitia Bil. 2">Mesyuarat Panitia Bil. 2</option>
+              <option value="Mesyuarat Panitia Bil. 3">Mesyuarat Panitia Bil. 3</option>
+              <option value="Mesyuarat Panitia Bil. 4">Mesyuarat Panitia Bil. 4</option>
+            </select>
+            <input type="date" id="min-tarikh" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold" />
+            <input type="text" id="min-agenda" placeholder="Rumusan / Keputusan Utama Mesyuarat" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold" />
+            <input type="file" id="min-file" accept=".pdf,.doc,.docx,image/*" class="border-2 border-indigo-200 rounded-xl px-2 py-1.5 text-xs font-bold bg-indigo-50/40" />
+            <button type="button" id="min-add" class="bg-blue-600 text-white rounded-xl px-4 py-2 text-xs font-extrabold">📤 Muat Naik &amp; Simpan Minit</button>
+          </div>
+          <div id="min-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- 8.6 Kewangan PCG -->
+        <div id="pview-kewangan" class="pview hidden bg-white border-2 border-indigo-100 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-black text-indigo-950">💰 Kewangan &amp; Perbelanjaan PCG Panitia Sains</h3>
+            <div id="pcg-summary" class="text-xs font-black bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-xl border border-emerald-400"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+            <input type="date" id="kew-tarikh" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs font-bold" />
+            <select id="kew-jenis" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs font-bold">
+              <option value="Peruntukan Masuk">➕ Peruntukan Masuk (PCG)</option>
+              <option value="Perbelanjaan">➖ Perbelanjaan / Pembelian</option>
+            </select>
+            <input type="text" id="kew-butiran" placeholder="Butiran / Pembekal / Radas" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs font-bold" />
+            <input type="number" id="kew-amaun" placeholder="Amaun (RM)" step="0.01" class="border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs font-bold" />
+            <button type="button" id="kew-add" class="bg-rose-600 text-white rounded-xl px-3 py-2 text-xs font-extrabold">+ Rekod Transaksi</button>
+          </div>
+          <div class="overflow-x-auto border border-indigo-100 rounded-xl">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-indigo-950 text-white text-xs uppercase">
+                <tr><th class="p-2.5">Tarikh</th><th class="p-2.5">Jenis</th><th class="p-2.5">Butiran</th><th class="p-2.5 text-right">Amaun (RM)</th><th class="p-2.5 text-right">Tindakan</th></tr>
+              </thead>
+              <tbody id="kew-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 8.7 Laporan PLC (ONE PAGE REPORT / OPR RASMI SMK BIDOR + 3 GAMBAR) -->
+        <div id="pview-plc" class="pview hidden bg-white border-2 border-indigo-100 rounded-2xl p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-indigo-50">
+            <div>
+              <h3 class="text-lg font-black text-indigo-950">🤝 One Page Report (OPR) — Panitia Sains SMK Bidor</h3>
+              <p class="text-xs text-slate-600 font-semibold">Format rasmi SMK Bidor (Unit, Program/Aktiviti, Tarikh &amp; Tempat, Sasaran, Objektif Program, Refleksi, Cadangan Penambahbaikan &amp; 3 Foto).</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="plc-auto-gen" class="bg-amber-400 hover:bg-amber-500 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black shadow">✨ Auto Jana Templat OPR</button>
+              <button type="button" id="plc-print-opr" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow">🖨️ Cetak OPR PLC (A4)</button>
+            </div>
+          </div>
+
+          <!-- Baris 1: Unit, Tajuk Program, Tarikh & Masa, Tempat -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Unit</label>
+              <input type="text" id="plc-unit" value="PANITIA SAINS SMK BIDOR" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Tajuk Program / Aktiviti</label>
+              <input type="text" id="plc-tajuk" value="BENGKEL PENATARAN KURIKULUM PERSEKOLAHAN SAINS T1/2027" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Tarikh &amp; Masa</label>
+              <input type="text" id="plc-tarikh-masa" value="28/10/2026 (RABU) 2.00 PM - 4.00 PM" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Tempat</label>
+              <input type="text" id="plc-tempat" value="BILIK GERAKAN, SMK BIDOR" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs font-bold" />
+            </div>
+          </div>
+
+          <!-- Baris 2: Huraian Program & Sasaran -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="md:col-span-2">
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Huraian Ringkas Program / Aktiviti</label>
+              <textarea id="plc-huraian" rows="3" class="w-full border-2 border-indigo-200 rounded-xl p-3 text-xs font-semibold">Taklimat kandungan Kurikulum Sains T1/2027 yang menerangkan kefahaman sesi pembelajaran, kandungan dan matlamat dasar baharu yang diperkenalkan untuk pengajaran murid T1 tahun 2027.</textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Sasaran</label>
+              <textarea id="plc-sasaran" rows="3" class="w-full border-2 border-indigo-200 rounded-xl p-3 text-xs font-semibold">1. Ketua Panitia (Sains)
+2. Semua Ahli Panitia (Sains)</textarea>
+            </div>
+          </div>
+
+          <!-- Baris 3: Objektif Program -->
+          <div>
+            <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Objektif Program (Format KATA KUNCI - Huraian)</label>
+            <textarea id="plc-objektif" rows="4" class="w-full border-2 border-indigo-200 rounded-xl p-3 text-xs font-semibold">1. KEFAHAMAN - Matlamat dan dasar kandungan Kurikulum Sains T1/KP 2027.
+2. PENYELARASAN - Menyelaras pelaksanaan kurikulum - Fokuskan kompetensi dan berpusatkan murid.
+3. ASPIRASI NEGARA - Menyokong aspirasi pendidikan negara (melahirkan murid berketerampilan berbahasa, berfikiran kritis secara holistik).
+4. PENTAKSIRAN - Memberikan panduan kaedah pentaksiran yang sesuai.</textarea>
+          </div>
+
+          <!-- Baris 4: Refleksi & Cadangan Penambahbaikan -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Refleksi</label>
+              <textarea id="plc-refleksi" rows="4" class="w-full border-2 border-indigo-200 rounded-xl p-3 text-xs font-semibold">Perkongsian ini menjadi asas kepada persediaan panitia untuk merancang PdP yang lebih terarah serta menyokong pembentukan karakter murid.</textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Cadangan Penambahbaikan</label>
+              <textarea id="plc-cadangan" rows="4" class="w-full border-2 border-indigo-200 rounded-xl p-3 text-xs font-semibold">1. Guru perlu sama-sama belajar, menguasai dan menjayakan dasar kurikulum baharu T1/2027 ini secara terbuka.
+2. Guru perlu diberikan pendedahan secara berterusan supaya lebih mahir menjalankan aktiviti di dalam kelas atau di luar kelas.</textarea>
+            </div>
+          </div>
+
+          <!-- Baris 5: Muat Naik 3 Keping Gambar Aktiviti -->
+          <div class="bg-amber-50/70 border-2 border-amber-300 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-black uppercase text-amber-950">📸 Muat Naik 3 Keping Gambar Aktiviti PLC / Bengkel (Auto-Mampat untuk Cloud)</div>
+              <span class="text-[11px] font-bold text-slate-600">Disusun 3 keping melintang pada cetakan OPR A4</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Foto 1 -->
+              <div class="bg-white border-2 border-indigo-100 rounded-xl p-3 space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-black text-indigo-950">FOTO 1</span>
+                  <button type="button" data-del-foto="0" class="plc-del-foto text-[11px] font-extrabold text-rose-600 hover:underline">Padam</button>
+                </div>
+                <input type="file" id="plc-foto-0" accept="image/*" class="w-full text-xs font-bold border border-indigo-200 rounded-lg p-1" />
+                <div id="plc-prev-0" class="h-36 bg-slate-100 border border-dashed border-slate-300 rounded-lg flex items-center justify-center overflow-hidden text-xs text-slate-400 font-bold">Tiada Gambar 1</div>
+              </div>
+              <!-- Foto 2 -->
+              <div class="bg-white border-2 border-indigo-100 rounded-xl p-3 space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-black text-indigo-950">FOTO 2</span>
+                  <button type="button" data-del-foto="1" class="plc-del-foto text-[11px] font-extrabold text-rose-600 hover:underline">Padam</button>
+                </div>
+                <input type="file" id="plc-foto-1" accept="image/*" class="w-full text-xs font-bold border border-indigo-200 rounded-lg p-1" />
+                <div id="plc-prev-1" class="h-36 bg-slate-100 border border-dashed border-slate-300 rounded-lg flex items-center justify-center overflow-hidden text-xs text-slate-400 font-bold">Tiada Gambar 2</div>
+              </div>
+              <!-- Foto 3 -->
+              <div class="bg-white border-2 border-indigo-100 rounded-xl p-3 space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-black text-indigo-950">FOTO 3</span>
+                  <button type="button" data-del-foto="2" class="plc-del-foto text-[11px] font-extrabold text-rose-600 hover:underline">Padam</button>
+                </div>
+                <input type="file" id="plc-foto-2" accept="image/*" class="w-full text-xs font-bold border border-indigo-200 rounded-lg p-1" />
+                <div id="plc-prev-2" class="h-36 bg-slate-100 border border-dashed border-slate-300 rounded-lg flex items-center justify-center overflow-hidden text-xs text-slate-400 font-bold">Tiada Gambar 3</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Baris 6: Tarikh Penyediaan & Butang Simpan -->
+          <div class="flex flex-wrap items-end justify-between gap-3 pt-2">
+            <div class="w-full sm:w-64">
+              <label class="block text-[11px] font-black uppercase text-indigo-950 mb-1">Tarikh Laporan Disediakan</label>
+              <input type="text" id="plc-tarikh-sedia" value="29/10/2026" class="w-full border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs font-bold" />
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="plc-save" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold shadow">💾 Simpan Rekod OPR PLC</button>
+            </div>
+          </div>
+
+          <!-- Senarai OPR PLC Disimpan -->
+          <div id="plc-list" class="space-y-2.5 pt-2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 9. PENGURUSAN MURID ==================== -->
+      <section id="view-murid" class="mod-section hidden space-y-5">
+        <div class="bg-white border-2 border-indigo-100 rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-indigo-50">
+            <div>
+              <h2 class="text-lg font-black text-indigo-950">🧑‍🎓 Pengurusan Murid &amp; Kelas (<span class="yr-label">2027</span>)</h2>
+              <p class="text-xs text-slate-600 font-semibold">Tambah kelas baharu, daftar murid, atau import pukal melalui fail Excel/CSV.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <input type="file" id="murid-import-file" accept=".xlsx,.xls,.csv" class="hidden" />
+              <button type="button" id="btn-murid-import" class="bg-emerald-600 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">📥 Import Murid (Excel/CSV)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-indigo-50/70 p-4 rounded-xl border border-indigo-200 space-y-2">
+              <div class="text-xs font-black uppercase text-indigo-950">Tambah Kelas Baharu</div>
+              <div class="flex gap-2">
+                <input type="text" id="new-class-name" placeholder="Cth: 4 DEDIKASI / 1 INTELEK" class="flex-1 border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold uppercase" />
+                <button type="button" id="btn-add-class" class="bg-indigo-950 text-amber-300 px-4 py-2 rounded-xl text-xs font-black">+ Tambah Kelas</button>
+              </div>
+            </div>
+            <div class="bg-sky-50/70 p-4 rounded-xl border border-sky-200 space-y-2">
+              <div class="text-xs font-black uppercase text-sky-950">Daftar Murid Baharu</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <select id="murid-kelas-sel" class="border-2 border-sky-200 rounded-xl px-2.5 py-2 text-xs font-bold"></select>
+                <input type="text" id="new-murid-name" placeholder="Nama Penuh Murid" class="border-2 border-sky-200 rounded-xl px-3 py-2 text-xs font-bold uppercase" />
+                <div class="flex gap-1.5">
+                  <input type="text" id="new-murid-ic" placeholder="No. IC (12 digit)" class="w-full border-2 border-sky-200 rounded-xl px-2.5 py-2 text-xs font-bold" />
+                  <button type="button" id="btn-add-murid" class="bg-blue-600 text-white px-3 py-2 rounded-xl text-xs font-black shrink-0">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border-2 border-indigo-100 rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-indigo-950 text-white text-xs uppercase">
+                  <th class="p-3 w-12 text-center">Bil</th>
+                  <th class="p-3">Nama Penuh Murid</th>
+                  <th class="p-3">No. IC</th>
+                  <th class="p-3 text-right">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="murid-tbody" class="text-sm divide-y divide-indigo-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- PRINT AREA A4 -->
+  <div id="print-area"></div>
+
+  <script>
+    (function () {
+      const GURU = "INTAN MASTURA BINTI ABU HASSAN";
+      const STORAGE_KEY = "smkbidor_esains_portal_v6";
+      const CLOUD_URL = "https://script.google.com/macros/s/AKfycbzOacqpdYFGlxIkV2IZMuYOfz4dCw3Cy4GDsYDAnrFkbXFQo3XIULadiMOinsoSYeoiWA/exec";
+
+      const DEFAULT_2027 = {
+        "5 DEDIKASI": [
+          { nama: "HAIKAL A/L BRUE", ic: "100415080857" },
+          { nama: "HAREDZ DARWISY BIN MOHD REDZUAN", ic: "100521011767" },
+          { nama: "HARITHARAN A/L GENGATHURAI", ic: "100712081071" },
+          { nama: "HEZRIQUE HAIQAL BIN MOHD IKMIN ISKANDAR", ic: "100420010255" },
+          { nama: "MUHAMMAD ADAM DARWISY BIN MUHAMIDI", ic: "101001101851" },
+          { nama: "MUHAMMAD FAROOQ ZAFRAN BIN MOHD ADZHAR", ic: "100308080237" },
+          { nama: "MUHAMMAD SHAFIQ DANIAL BIN RENGANATHAN", ic: "101001080771" },
+          { nama: "NUR ALESYA SYAZWANI BINTI RIDUAN", ic: "100302080172" },
+          { nama: "NUR BATRISYIA BINTI ABDUL BADRUL HISHAM", ic: "100821080502" },
+          { nama: "NUR EMEIRA AUDADI BINTI AHMAD BAHARI", ic: "110101081098" },
+          { nama: "NUR FARISHA SOLEHAH BINTI AHMAD FARIS", ic: "100430080644" },
+          { nama: "NUR LIEYANA BATRISYIA BINTI ZAIRUL AZIRIN", ic: "100325080108" },
+          { nama: "NUR NAJWA DINA BINTI MOHD ILMI", ic: "100720080060" },
+          { nama: "QALIFF AIZAT BIN SAMSUL KAMAR", ic: "100729080569" },
+          { nama: "RISHVINDEEP KAUR SIDHU A/P SANDEEP SINGH SIDHU", ic: "100621080882" },
+          { nama: "SITI ZULAIKA QALISHA BINTI MUHAMAD SAZALI", ic: "101001080632" },
+          { nama: "ZARIAN ARDINAN RAYYAN A/L RIANZI", ic: "101108080253" }
+        ],
+        "5 OPTIMIS": [
+          { nama: "ALEEYA SHAKIRRA BINTI RAMLI", ic: "101116080958" },
+          { nama: "ALIF IZZUAN BIN KHAIRUL NIZAM", ic: "100818050177" },
+          { nama: "DALVIRPAL SINGH A/L MEMPAL SINGH", ic: "100618080179" },
+          { nama: "DASVIN KUMAR A/L RAMKUMAR", ic: "100917081139" },
+          { nama: "DIWANANTHA A/L GOVINDAN", ic: "100713080521" },
+          { nama: "FIZNOZA GIBEA A/L YEREY", ic: "101124080341" },
+          { nama: "HARSHANA SRI A/P GOPAL", ic: "101029080968" },
+          { nama: "IMAN NUR SYAFINA BINTI ISMAIL", ic: "100721081380" },
+          { nama: "ISDI BIN ROSIDI", ic: "100510080329" },
+          { nama: "MOHAMAD ALIFF ASHRI RAYYAND BIN MOHD SHUKRI HADAFIE", ic: "101102080439" },
+          { nama: "MUHAMAD AMIRUDDIN BAZIR BIN ROMAHANDI", ic: "100510081153" },
+          { nama: "MUHAMMAD AKID BIN AFDINIZAM", ic: "101228010591" },
+          { nama: "MUHAMMAD ASYRAF BIN OTHMAN", ic: "100807080725" },
+          { nama: "MUHAMMAD RAZIQ MUHAYMIN BIN MOHD RAMIZAN", ic: "101021050465" },
+          { nama: "ROSHINI", ic: "100526080358" },
+          { nama: "ROSHINI A/P RANJIT KUMAR", ic: "100428080602" },
+          { nama: "VISHWA WHINESH A/L RAMACHANDRAN", ic: "101220080747" }
+        ],
+        "4 DEDIKASI": [],
+        "4 OPTIMIS": [],
+        "1 INTELEK": []
+      };
+
+      const DSKP_DATA = {
+        "SAINS TINGKATAN 1": [
+          { sk: "1.1 Sains dan Kehidupan", sps: [
+            { code: "1.1.1", desc: "Menghubungkaitkan aktiviti seharian dengan Sains." },
+            { code: "1.1.2", desc: "Mengitlak maksud Sains dan merumuskan kepentingan bidang Sains." },
+            { code: "1.1.3", desc: "Berkomunikasi mengenai kerjaya dan inovasi teknologi dalam bidang Sains." }
+          ]},
+          { sk: "1.2 Makmal Sains Anda", sps: [
+            { code: "1.2.1", desc: "Mengenal pasti dan menyatakan fungsi radas makmal." },
+            { code: "1.2.2", desc: "Mengenal pasti simbol dan contoh bahan berbahaya dalam makmal." },
+            { code: "1.2.3", desc: "Mewajarkan peraturan dan langkah keselamatan dalam makmal." }
+          ]},
+          { sk: "1.3 Kuantiti Fizik dan Unitnya", sps: [
+            { code: "1.3.1", desc: "Mengenal pasti dan menggunakan unit S.I yang betul bagi kuantiti fizikal." },
+            { code: "1.3.2", desc: "Mengenal pasti maksud simbol dan nilai imbuhan dalam pengukuran." },
+            { code: "1.3.3", desc: "Menukar unit kuantiti asas melibatkan jisim, panjang dan masa." }
+          ]},
+          { sk: "1.4 Penggunaan Alat Pengukur, Kejituan, Kepersisan dan Ralat", sps: [
+            { code: "1.4.1", desc: "Menggunakan alat pengukur yang betul dengan kejituan dan kepersisan." },
+            { code: "1.4.2", desc: "Menggunakan alat pengukuran yang lebih jitu untuk membandingkan kejituan." },
+            { code: "1.4.3", desc: "Menerangkan cara mengatasi ralat sistematik dan ralat rawak." }
+          ]},
+          { sk: "1.5 Ketumpatan", sps: [
+            { code: "1.5.1", desc: "Menyusun urutan bahan berdasarkan ketumpatan." },
+            { code: "1.5.2", desc: "Meramalkan sama ada bahan akan terapung dan tenggelam berdasarkan ketumpatan." },
+            { code: "1.5.3", desc: "Mendefinisikan secara operasi maksud ketumpatan dan mengira menggunakan rumus." }
+          ]},
+          { sk: "1.6 Langkah dalam Penyiasatan Saintifik", sps: [
+            { code: "1.6.1", desc: "Membezakan setiap kemahiran proses sains dalam penyiasatan saintifik." },
+            { code: "1.6.2", desc: "Membuat urutan langkah dalam menjalankan penyiasatan saintifik." },
+            { code: "1.6.3", desc: "Menjalankan satu penyiasatan saintifik bagi menyelesaikan satu masalah mudah." }
+          ]},
+          { sk: "1.7 Sikap Saintifik dan Nilai Murni dalam Penyiasatan Saintifik", sps: [
+            { code: "1.7.1", desc: "Menyokong sikap saintifik dan nilai murni yang diamalkan oleh ahli sains." },
+            { code: "1.7.2", desc: "Mewajarkan keperluan mengamalkan sikap saintifik dan nilai murni." }
+          ]},
+          { sk: "2.1 Sel – Struktur, Fungsi dan Organisasi", sps: [
+            { code: "2.1.1", desc: "Menerangkan benda hidup dibina daripada sel dan penyediaan slaid sel." },
+            { code: "2.1.2", desc: "Menunjuk cara penyediaan slaid sel haiwan dan sel tumbuhan." },
+            { code: "2.1.3", desc: "Berkomunikasi mengenai fungsi setiap struktur dalam sel haiwan dan tumbuhan." },
+            { code: "2.1.6", desc: "Mengkonsepsikan pembentukan organisma mengikut urutan tahap organisasi sel." }
+          ]},
+          { sk: "2.2 Respirasi Sel dan Fotosintesis", sps: [
+            { code: "2.2.1", desc: "Berkomunikasi mengenai proses respirasi sel." },
+            { code: "2.2.2", desc: "Berkomunikasi mengenai proses fotosintesis." },
+            { code: "2.2.3", desc: "Membezakan antara proses respirasi sel dan fotosintesis." },
+            { code: "2.2.4", desc: "Menerangkan bagaimana respirasi sel dan fotosintesis saling melengkapi." }
+          ]},
+          { sk: "3.1 Homeostasis dalam Benda Hidup", sps: [
+            { code: "3.1.1", desc: "Berkomunikasi maksud homeostasis dalam kawal atur suhu badan dan kandungan air." },
+            { code: "3.1.2", desc: "Menjelaskan sistem homeostasis dalam manusia, haiwan dan tumbuhan." },
+            { code: "3.1.3", desc: "Menghargai kepentingan homeostasis kepada manusia dan benda hidup." }
+          ]},
+          { sk: "4.1 Pembiakan Seks dan Aseks", sps: [
+            { code: "4.1.1", desc: "Membanding dan membezakan pembiakan seks dan aseks bagi haiwan dan tumbuhan." },
+            { code: "4.1.2", desc: "Menaakul kepentingan pembiakan." }
+          ]},
+          { sk: "4.2 Sistem Pembiakan Manusia", sps: [
+            { code: "4.2.1", desc: "Mengenal pasti struktur dan fungsi sistem pembiakan lelaki dan perempuan." },
+            { code: "4.2.2", desc: "Berkomunikasi mengenai perubahan fizikal yang berlaku semasa akil baligh." }
+          ]},
+          { sk: "4.3 Kitar Haid", sps: [
+            { code: "4.3.1", desc: "Berkomunikasi mengenai kitar haid dan urutan perubahan pada dinding uterus." },
+            { code: "4.3.2", desc: "Menghubungkaitkan waktu subur kitar haid dengan proses persenyawaan." }
+          ]},
+          { sk: "4.4 Persenyawaan dan Kehamilan", sps: [
+            { code: "4.4.1", desc: "Berkomunikasi mengenai proses persenyawaan dan penempelan embrio." },
+            { code: "4.4.2", desc: "Mewajarkan kepentingan dan fungsi plasenta dan tali pusat." }
+          ]},
+          { sk: "4.5 Faktor yang Mempengaruhi Perkembangan Fetus dan Bayi", sps: [
+            { code: "4.5.1", desc: "Menghubungkait kepentingan pengambilan makanan berkhasiat semasa kehamilan." },
+            { code: "4.5.2", desc: "Mewajarkan kepentingan mengelak daripada mengambil bahan memudaratkan fetus." }
+          ]},
+          { sk: "4.6 Kemandulan dan Pencegahan Kehamilan", sps: [
+            { code: "4.6.1", desc: "Berkomunikasi mengenai kemandulan dan cara mengatasinya." },
+            { code: "4.6.2", desc: "Membezakan kaedah pencegahan kehamilan." }
+          ]},
+          { sk: "4.7 Pembiakan Tumbuhan", sps: [
+            { code: "4.7.1", desc: "Berkomunikasi mengenai struktur dan fungsi setiap bahagian bunga." },
+            { code: "4.7.2", desc: "Mewajarkan proses pendebungaan dan persenyawaan dalam tumbuhan." }
+          ]},
+          { sk: "5.1 Jirim dalam Alam", sps: [
+            { code: "5.1.1", desc: "Menyatakan bahawa hampir semua benda yang wujud dalam alam adalah jirim." },
+            { code: "5.1.2", desc: "Membuktikan benda hidup dan bukan hidup mempunyai jisim dan memenuhi ruang." },
+            { code: "5.1.3", desc: "Membezakan sifat fizik dan sifat kimia jirim." }
+          ]},
+          { sk: "5.2 Tiga Keadaan Jirim", sps: [
+            { code: "5.2.1", desc: "Mengitlak jirim terdiri daripada zarah dan membandingkan tiga keadaan jirim." },
+            { code: "5.2.3", desc: "Menggunakan perhubungan ruang dan masa bagi membezakan kadar resapan." },
+            { code: "5.2.5", desc: "Merumuskan bahawa suhu kekal semasa peleburan/pembekuan dan pendidihan." }
+          ]},
+          { sk: "6.1 Pengelasan Unsur", sps: [
+            { code: "6.1.1", desc: "Merumuskan semua jirim terdiri daripada atom." },
+            { code: "6.1.2", desc: "Membezakan antara atom dan molekul serta unsur dan sebatian." },
+            { code: "6.1.4", desc: "Membezakan ciri-ciri logam dengan bukan logam." }
+          ]},
+          { sk: "6.2 Campuran", sps: [
+            { code: "6.2.1", desc: "Berkomunikasi mengenai contoh campuran dalam kehidupan harian." },
+            { code: "6.2.2", desc: "Menyelesaikan masalah untuk mengasingkan campuran berdasarkan perbezaan sifat fizik." }
+          ]},
+          { sk: "6.3 Sebatian", sps: [
+            { code: "6.3.1", desc: "Berkomunikasi mengenai sebatian dalam kehidupan harian." },
+            { code: "6.3.3", desc: "Merumuskan jisim diabadikan semasa perubahan kimia." },
+            { code: "6.3.5", desc: "Membezakan antara perubahan fizik dan perubahan kimia." }
+          ]},
+          { sk: "7.1 Komposisi Udara", sps: [
+            { code: "7.1.1", desc: "Merancang dan merekodkan komposisi udara." },
+            { code: "7.1.2", desc: "Mencerakinkan komposisi udara daripada carta pai." },
+            { code: "7.1.3", desc: "Mewajarkan kepentingan gas oksigen, karbon dioksida, nitrogen dan gas nadir." }
+          ]},
+          { sk: "7.2 Pembakaran", sps: [
+            { code: "7.2.1", desc: "Merumuskan syarat untuk berlaku pembakaran." },
+            { code: "7.2.2", desc: "Menghubungkaitkan antara syarat pembakaran dengan prinsip alat pemadam api." }
+          ]},
+          { sk: "7.3 Pencemaran Udara", sps: [
+            { code: "7.3.1", desc: "Mentakrifkan maksud pencemaran udara dan bahan pencemar udara." },
+            { code: "7.3.2", desc: "Berkomunikasi mengenai bahan pencemar udara dan puncanya." },
+            { code: "7.3.4", desc: "Menyelesaikan masalah kesan buruk akibat pencemaran udara." }
+          ]},
+          { sk: "8.1 Penggunaan Cermin", sps: [
+            { code: "8.1.1", desc: "Membezakan antara imej sahih dan imej maya." },
+            { code: "8.1.2", desc: "Berkomunikasi mengenai ciri imej dalam cermin satah, cermin cekung dan cembung." }
+          ]},
+          { sk: "8.2 Sifat Cahaya", sps: [
+            { code: "8.2.1", desc: "Berkomunikasi mengenai sifat cahaya." }
+          ]},
+          { sk: "8.3 Pantulan Cahaya", sps: [
+            { code: "8.3.1", desc: "Menyatakan ciri imej cermin satah." },
+            { code: "8.3.2", desc: "Berkomunikasi mengenai hukum pantulan." }
+          ]},
+          { sk: "8.4 Pembiasan Cahaya", sps: [
+            { code: "8.4.1", desc: "Mengitlak bahawa pembiasan cahaya berlaku apabila cahaya bergerak melalui medium berbeza ketumpatan." },
+            { code: "8.4.3", desc: "Merumuskan hubungan antara sudut tuju dan sudut biasan." }
+          ]},
+          { sk: "8.5 Penyebaran Cahaya & 8.6 Penyerakan Cahaya", sps: [
+            { code: "8.5.1", desc: "Berkomunikasi mengenai penyebaran cahaya." },
+            { code: "8.6.1", desc: "Berkomunikasi mengenai penyerakan cahaya dalam fenomena harian." }
+          ]},
+          { sk: "8.7 Penambahan dan Penolakan Cahaya", sps: [
+            { code: "8.7.1", desc: "Mengenal pasti warna primer dan penambahan warna primer membentuk warna sekunder." },
+            { code: "8.7.3", desc: "Berkomunikasi mengenai penolakan cahaya dan penapis warna." }
+          ]},
+          { sk: "9.1 Sistem dan Struktur Bumi", sps: [
+            { code: "9.1.1", desc: "Berkomunikasi mengenai sistem Bumi (atmosfera, hidrosfera, biosfera, geosfera)." },
+            { code: "9.1.2", desc: "Menjelaskan perbezaan lapisan Bumi berdasarkan komposisi dan sifat fizik." }
+          ]},
+          { sk: "10.3 Fenomena Geobencana", sps: [
+            { code: "10.3.1", desc: "Berkomunikasi mengenai geobencana seperti gempa bumi, volkanisma, tanah runtuh dan tsunami." },
+            { code: "10.3.2", desc: "Menjana idea bagaimana sains dan teknologi digunakan untuk menghadapi geobencana." }
+          ]}
+        ],
+        "SAINS TINGKATAN 4": [
+          { sk: "1.1 Peralatan perlindungan diri", sps: [
+            { code: "1.1.1", desc: "Menjelaskan dengan contoh peralatan perlindungan diri serta fungsinya." }
+          ]},
+          { sk: "1.2 Pembuangan bahan sisa", sps: [
+            { code: "1.2.1", desc: "Menjelaskan dengan contoh bahan yang boleh dibuang ke dalam singki." },
+            { code: "1.2.2", desc: "Mencirikan bahan yang tidak boleh dibuang ke dalam singki." },
+            { code: "1.2.3", desc: "Mengurus bahan sisa biologi dan langkah mengurus kemalangan di makmal." }
+          ]},
+          { sk: "1.3 Pemadam kebakaran", sps: [
+            { code: "1.3.1", desc: "Berkomunikasi mengenai jenis pemadam kebakaran." },
+            { code: "1.3.2", desc: "Menerangkan kaedah penggunaan pemadam kebakaran." }
+          ]},
+          { sk: "2.1 Resusitasi Kardiopulmonari (CPR)", sps: [
+            { code: "2.1.1", desc: "Menyatakan apakah itu CPR dan situasi yang memerlukan CPR." },
+            { code: "2.1.2", desc: "Mendemonstrasi kaedah CPR dan menerangkan kepentingannya." }
+          ]},
+          { sk: "2.2 Heimlich Manoeuvre", sps: [
+            { code: "2.2.1", desc: "Menerangkan Heimlich Manoeuvre dan kepentingannya." },
+            { code: "2.2.2", desc: "Membuat demonstrasi Heimlich Manoeuvre." }
+          ]},
+          { sk: "3.1 Suhu badan", sps: [
+            { code: "3.1.1", desc: "Mengukur suhu badan menggunakan teknik yang betul." },
+            { code: "3.1.2", desc: "Menginterpretasi suhu badan." }
+          ]},
+          { sk: "3.2 Kadar denyutan nadi", sps: [
+            { code: "3.2.1", desc: "Mengenal pasti titik nadi pada badan." },
+            { code: "3.2.2", desc: "Menjalankan eksperimen bagi menentukan kadar denyutan nadi manusia." }
+          ]},
+          { sk: "3.3 Tekanan darah", sps: [
+            { code: "3.3.1", desc: "Mengenal pasti alat mengukur tekanan darah." },
+            { code: "3.3.2", desc: "Mengukur dan merekod tekanan darah serta mentafsir bacaannya." }
+          ]},
+          { sk: "3.4 Indeks Jisim Badan (BMI)", sps: [
+            { code: "3.4.1", desc: "Mengira dan menentukan Indeks Jisim Badan (BMI)." },
+            { code: "3.4.2", desc: "Menginterpretasi Indeks Jisim Badan dan membuat keputusan tindakan." }
+          ]},
+          { sk: "4.1 Kelestarian Alam Sekitar", sps: [
+            { code: "4.1.1", desc: "Mendefinisikan dan mewajarkan Teknologi Hijau dalam kehidupan." },
+            { code: "4.1.2", desc: "Menghubung kait kecekapan tenaga dengan teknologi hijau." }
+          ]},
+          { sk: "4.2 Sektor Tenaga", sps: [
+            { code: "4.2.1", desc: "Memerihalkan isu sosiosaintifik dalam sektor tenaga." },
+            { code: "4.2.2", desc: "Menerangkan aplikasi Teknologi Hijau dalam menangani isu sosiosaintifik sektor tenaga." }
+          ]},
+          { sk: "4.3 Sektor Pengurusan Sisa dan Air Sisa", sps: [
+            { code: "4.3.1", desc: "Menerangkan isu sosiosaintifik dalam sektor pengurusan sisa dan air sisa." },
+            { code: "4.3.2", desc: "Menerangkan aplikasi Teknologi Hijau dalam pengurusan sisa dan air sisa." }
+          ]},
+          { sk: "4.4 Sektor Pertanian dan Perhutanan", sps: [
+            { code: "4.4.1", desc: "Menerangkan isu sosiosaintifik dalam sektor pertanian dan perhutanan." },
+            { code: "4.4.2", desc: "Menerangkan aplikasi Teknologi Hijau dalam sektor pertanian dan perhutanan." }
+          ]},
+          { sk: "4.5 Sektor Pengangkutan", sps: [
+            { code: "4.5.1", desc: "Menerangkan isu sosiosaintifik dalam sektor pengangkutan." },
+            { code: "4.5.2", desc: "Menerangkan aplikasi Teknologi Hijau dalam sektor pengangkutan." }
+          ]},
+          { sk: "4.6 Teknologi Hijau dan Kehidupan", sps: [
+            { code: "4.6.1", desc: "Mewajarkan peranan setiap individu dalam menangani fenomena pemanasan global dan perubahan iklim." }
+          ]},
+          { sk: "5.1 Pembahagian Sel", sps: [
+            { code: "5.1.1", desc: "Menerangkan gen, asid deoksiribonukleik (DNA) dan kromosom dalam nukleus." },
+            { code: "5.1.2", desc: "Membanding dan membezakan mitosis dan meiosis." },
+            { code: "5.1.3", desc: "Mewajarkan kepentingan mitosis dan meiosis." }
+          ]},
+          { sk: "5.2 Pewarisan", sps: [
+            { code: "5.2.1", desc: "Menerangkan pewarisan dalam manusia." },
+            { code: "5.2.2", desc: "Berkomunikasi tentang mekanisme pewarisan (Hukum Mendel)." }
+          ]},
+          { sk: "5.3 Mutasi", sps: [
+            { code: "5.3.1", desc: "Menjelaskan maksud mutasi dan jenis mutasi." },
+            { code: "5.3.2", desc: "Menerangkan dengan contoh faktor yang menyebabkan mutasi gen dan kromosom." }
+          ]},
+          { sk: "5.4 Teknologi Kejuruteraan Genetik", sps: [
+            { code: "5.4.1", desc: "Mewajarkan teknologi kejuruteraan genetik (GMO dan terapi gen)." },
+            { code: "5.4.2", desc: "Membahaskan kesan teknologi kejuruteraan genetik dalam kehidupan." }
+          ]},
+          { sk: "5.5 Variasi", sps: [
+            { code: "5.5.1", desc: "Berkomunikasi mengenai variasi selanjar dan variasi tak selanjar." }
+          ]},
+          { sk: "6.1 Sokongan, Pergerakan dan Pertumbuhan Haiwan", sps: [
+            { code: "6.1.1", desc: "Menjelaskan dengan contoh jenis sokongan pada haiwan." },
+            { code: "6.1.3", desc: "Menerangkan sistem rangka manusia dan membandingkan kekuatan tulang padat dan berongga." }
+          ]},
+          { sk: "6.2 Pergerakan dan Pertumbuhan Manusia", sps: [
+            { code: "6.2.1", desc: "Menerangkan fungsi sendi dan otot dalam pergerakan." },
+            { code: "6.2.3", desc: "Menerangkan pola pertumbuhan manusia." }
+          ]},
+          { sk: "6.3 Sokongan, Pertumbuhan dan Kestabilan dalam Tumbuhan", sps: [
+            { code: "6.3.1", desc: "Menerangkan sistem sokongan tumbuhan daratan dan akuatik." },
+            { code: "6.3.4", desc: "Menghubung kait sistem sokongan dengan kestabilan dalam tumbuhan." }
+          ]},
+          { sk: "7.1 Sistem Endokrin Manusia", sps: [
+            { code: "7.1.1", desc: "Menerangkan sistem endokrin dan fungsinya." },
+            { code: "7.1.3", desc: "Menerangkan punca dan kesan ketidakseimbangan hormon ke atas kesihatan." }
+          ]},
+          { sk: "7.2 Gangguan kepada Koordinasi Badan", sps: [
+            { code: "7.2.1", desc: "Menerangkan dengan contoh jenis dadah." },
+            { code: "7.2.2", desc: "Menaakul mengenai kesan penyalahgunaan dadah dan alkohol ke atas koordinasi badan." }
+          ]},
+          { sk: "7.3 Minda yang Sihat", sps: [
+            { code: "7.3.1", desc: "Mewajarkan keperluan masyarakat yang mempunyai minda yang sihat." }
+          ]},
+          { sk: "8.1 Asas Jirim", sps: [
+            { code: "8.1.1", desc: "Menerangkan dengan contoh bahan atom, bahan molekul dan bahan ion." },
+            { code: "8.1.2", desc: "Menerangkan kewujudan unsur dalam pelbagai bentuk." }
+          ]},
+          { sk: "8.2 Jadual Berkala Unsur Moden", sps: [
+            { code: "8.2.1", desc: "Mencerakinkan Jadual Berkala Unsur Moden." },
+            { code: "8.2.3", desc: "Melakar dan menulis susunan elektron unsur." },
+            { code: "8.2.4", desc: "Menjelaskan pembentukan ion positif dan ion negatif." }
+          ]},
+          { sk: "8.3 Isotop", sps: [
+            { code: "8.3.1", desc: "Menerangkan isotop dengan contoh." },
+            { code: "8.3.3", desc: "Berkomunikasi mengenai kegunaan isotop dalam pelbagai bidang." }
+          ]},
+          { sk: "9.1 Aloi", sps: [
+            { code: "9.1.1", desc: "Mentakrif dan memberi contoh aloi berdasarkan komposisi unsur." },
+            { code: "9.1.2", desc: "Menjalankan eksperimen untuk membanding ciri aloi dengan logam tulennya." }
+          ]},
+          { sk: "9.2 Kaca dan Seramik", sps: [
+            { code: "9.2.1", desc: "Memerihalkan komponen kaca dan seramik." },
+            { code: "9.2.2", desc: "Menerangkan dengan contoh aplikasi kaca dan seramik." }
+          ]},
+          { sk: "9.3 Polimer", sps: [
+            { code: "9.3.1", desc: "Menerangkan polimer semula jadi dan polimer sintetik." },
+            { code: "9.3.3", desc: "Menghuraikan ciri getah asli dan proses pemvulkanan getah." }
+          ]},
+          { sk: "10.1 Perubatan Tradisional, Perubatan Moden dan Perubatan Komplementari", sps: [
+            { code: "10.1.1", desc: "Menerangkan ciri perubatan tradisional, moden dan komplementari." },
+            { code: "10.1.3", desc: "Mewajarkan penggunaan perubatan tradisional, moden dan komplementari." }
+          ]},
+          { sk: "10.2 Radikal Bebas", sps: [
+            { code: "10.2.1", desc: "Mendefinisikan radikal bebas." },
+            { code: "10.2.2", desc: "Menaakul mengenai kesan radikal bebas terhadap kesihatan manusia." }
+          ]},
+          { sk: "10.3 Bahan Antioksidan", sps: [
+            { code: "10.3.1", desc: "Memerihalkan bahan antioksidan." },
+            { code: "10.3.2", desc: "Menerangkan tindakan bahan antioksidan ke atas radikal bebas." }
+          ]},
+          { sk: "10.4 Produk Kesihatan", sps: [
+            { code: "10.4.1", desc: "Menerangkan maksud bahan aktif dalam produk kesihatan." },
+            { code: "10.4.2", desc: "Mewajarkan penggunaan produk kesihatan yang terdapat dalam pasaran." }
+          ]},
+          { sk: "11.1 Gerakan Linear", sps: [
+            { code: "11.1.1", desc: "Menerangkan perbezaan antara jarak dan sesaran serta unit ukuran." },
+            { code: "11.1.2", desc: "Menjelaskan dengan contoh maksud laju, laju purata, halaju dan pecutan." },
+            { code: "11.1.3", desc: "Menyelesaikan masalah yang melibatkan laju, laju purata, halaju dan pecutan." }
+          ]},
+          { sk: "11.2 Graf Gerakan Linear", sps: [
+            { code: "11.2.1", desc: "Mentafsir jenis gerakan dari graf gerakan linear." }
+          ]},
+          { sk: "11.3 Pecutan Graviti dan Jatuh Bebas", sps: [
+            { code: "11.3.1", desc: "Menjalankan eksperimen untuk menentukan nilai pecutan graviti bumi, g." },
+            { code: "11.3.2", desc: "Mentafsir graf gerakan untuk objek yang mengalami keadaan jatuh bebas." }
+          ]},
+          { sk: "11.4 Jisim dan Inersia", sps: [
+            { code: "11.4.1", desc: "Menerangkan jisim dan inersia." },
+            { code: "11.4.2", desc: "Menjalankan eksperimen untuk mengkaji hubungan antara jisim dan inersia." }
+          ]},
+          { sk: "12.1 Penggunaan Tenaga Nuklear", sps: [
+            { code: "12.1.1", desc: "Mewajarkan penggunaan tenaga nuklear bagi negara yang telah dikenal pasti." }
+          ]},
+          { sk: "12.2 Penghasilan Tenaga Nuklear", sps: [
+            { code: "12.2.1", desc: "Memerihalkan penghasilan tenaga nuklear melalui pembelahan dan pelakuran nukleus." },
+            { code: "12.2.2", desc: "Memerihalkan penjanaan tenaga elektrik daripada tenaga nuklear." }
+          ]},
+          { sk: "12.3 Impak Penggunaan Tenaga Nuklear", sps: [
+            { code: "12.3.1", desc: "Menceritakan impak penggunaan senjata nuklear kepada hidupan dan persekitaran." },
+            { code: "12.3.2", desc: "Merumuskan impak ujian nuklear ke atas persekitaran." }
+          ]},
+          { sk: "12.4 Tenaga Nuklear di Malaysia", sps: [
+            { code: "12.4.1", desc: "Mewajarkan pembinaan stesen janakuasa nuklear di Malaysia." }
+          ]}
+        ],
+        "SAINS TINGKATAN 5": [
+          { sk: "1.1 Dunia mikroorganisma", sps: [
+            { code: "1.1.1", desc: "Berkomunikasi mengenai mikroorganisma." },
+            { code: "1.1.2", desc: "Menjalankan eksperimen bagi menunjukkan kewujudan mikroorganisma." },
+            { code: "1.1.3", desc: "Menjalankan eksperimen untuk mengkaji faktor yang mempengaruhi pertumbuhan mikroorganisma." }
+          ]},
+          { sk: "1.2 Mikroorganisma berfaedah", sps: [
+            { code: "1.2.1", desc: "Mewajarkan aplikasi mikroorganisma berfaedah dalam kehidupan." },
+            { code: "1.2.2", desc: "Menjana idea potensi kegunaan mikroorganisma dalam bioteknologi dan kelestarian alam." }
+          ]},
+          { sk: "1.3 Pencegahan dan rawatan penyakit yang disebabkan oleh mikroorganisma", sps: [
+            { code: "1.3.1", desc: "Menjelaskan konsep mencegah lebih baik daripada merawat penyakit." },
+            { code: "1.3.2", desc: "Menerangkan teknik aseptik dalam pengawalan penyebaran mikroorganisma." },
+            { code: "1.3.3", desc: "Menjalankan eksperimen mengkaji kesan antibiotik terhadap pertumbuhan bakteria." }
+          ]},
+          { sk: "2.1 Gizi Seimbang dan Nilai Kalori", sps: [
+            { code: "2.1.1", desc: "Memerihalkan gizi seimbang." },
+            { code: "2.1.2", desc: "Menjalankan eksperimen untuk menganggar nilai kalori dalam sampel makanan." },
+            { code: "2.1.3", desc: "Mewajarkan kesan pengambilan jumlah kalori yang tidak menepati keperluan individu." }
+          ]},
+          { sk: "2.2 Keperluan Nutrien oleh Tumbuhan", sps: [
+            { code: "2.2.1", desc: "Menjelaskan dengan contoh fungsi makronutrien dan mikronutrien kepada tumbuhan." },
+            { code: "2.2.2", desc: "Menjalankan eksperimen untuk mengkaji kesan kekurangan makronutrien kepada tumbuhan." }
+          ]},
+          { sk: "2.3 Kitar Nitrogen", sps: [
+            { code: "2.3.1", desc: "Berkomunikasi mengenai kitar nitrogen dan kepentingannya." }
+          ]},
+          { sk: "2.4 Teknologi Pengeluaran Makanan", sps: [
+            { code: "2.4.1", desc: "Berkomunikasi mengenai cara meningkatkan sumber, kualiti makanan dan kuantiti pengeluaran." },
+            { code: "2.4.2", desc: "Menilai penggunaan racun serangga dan kawalan biologi dalam peningkatan pengeluaran makanan." }
+          ]},
+          { sk: "2.5 Teknologi Pemprosesan Makanan", sps: [
+            { code: "2.5.1", desc: "Berkomunikasi mengenai teknologi pemprosesan makanan." },
+            { code: "2.5.2", desc: "Menerangkan bahan kimia yang digunakan dalam pemprosesan makanan dan impaknya." }
+          ]},
+          { sk: "2.6 Makanan dan Suplemen Kesihatan", sps: [
+            { code: "2.6.1", desc: "Berkomunikasi mengenai isu berkaitan makanan kesihatan dan suplemen kesihatan." },
+            { code: "2.6.2", desc: "Berkomunikasi mengenai isu berkaitan status Halal makanan." }
+          ]},
+          { sk: "3.1 Kitaran Hayat Produk", sps: [
+            { code: "3.1.1", desc: "Menjelaskan maksud jejak karbon (carbon footprint)." },
+            { code: "3.1.2", desc: "Mencerakinkan produk yang digunakan dalam satu hari kehidupan seorang individu." },
+            { code: "3.1.3", desc: "Mewajarkan tindakan yang perlu diambil iaitu tapak tangan karbon (carbon handprint)." }
+          ]},
+          { sk: "3.2 Pencemaran Alam Sekitar", sps: [
+            { code: "3.2.1", desc: "Menerangkan jenis dan punca pencemaran alam sekitar." },
+            { code: "3.2.2", desc: "Mengkaji tahap pencemaran air daripada sisa domestik (BOD)." },
+            { code: "3.2.3", desc: "Merekacipta kaedah pembersihan air yang tercemar menggunakan teknologi hijau." }
+          ]},
+          { sk: "3.3 Pemeliharaan dan Pemuliharaan Alam Sekitar", sps: [
+            { code: "3.3.1", desc: "Menjustifikasi peranan setiap individu dalam mengurus sumber semula jadi." },
+            { code: "3.3.2", desc: "Membahaskan peranan Pertubuhan Bangsa-Bangsa Bersatu (PBB) dalam menangani isu alam sekitar." }
+          ]},
+          { sk: "4.1 Pengenalan Kadar Tindak Balas", sps: [
+            { code: "4.1.1", desc: "Menjelaskan dengan contoh tindak balas cepat dan tindak balas perlahan." },
+            { code: "4.1.2", desc: "Mentakrif kadar tindak balas." },
+            { code: "4.1.3", desc: "Menentukan kadar tindak balas yang berlaku." }
+          ]},
+          { sk: "4.2 Faktor yang Mempengaruhi Kadar Tindak Balas", sps: [
+            { code: "4.2.1", desc: "Menjalankan eksperimen untuk mengkaji faktor yang mempengaruhi kadar tindak balas." }
+          ]},
+          { sk: "4.3 Aplikasi Konsep Kadar Tindak Balas", sps: [
+            { code: "4.3.1", desc: "Berkomunikasi mengenai aplikasi konsep kadar tindak balas dalam kehidupan harian dan industri (Proses Haber dan Sentuh)." }
+          ]},
+          { sk: "5.1 Pengenalan Sebatian Karbon", sps: [
+            { code: "5.1.1", desc: "Mengenal pasti sebatian karbon dalam alam." },
+            { code: "5.1.2", desc: "Menjelaskan kepentingan Kitar Karbon." }
+          ]},
+          { sk: "5.2 Hidrokarbon", sps: [
+            { code: "5.2.1", desc: "Memerihalkan sebatian hidrokarbon dan menerangkan bagaimana ia diperoleh daripada sumber semula jadi." },
+            { code: "5.2.2", desc: "Menamakan ahli kumpulan homolog alkana dan alkena dari karbon 1 hingga karbon 6." }
+          ]},
+          { sk: "5.3 Alkohol", sps: [
+            { code: "5.3.1", desc: "Memerihalkan proses penyediaan alkohol melalui penapaian." },
+            { code: "5.3.2", desc: "Mengenal pasti sifat fizik dan sifat kimia alkohol serta kegunaannya." }
+          ]},
+          { sk: "5.4 Lemak", sps: [
+            { code: "5.4.1", desc: "Menyatakan kandungan lemak serta sumbernya." },
+            { code: "5.4.2", desc: "Membanding dan membezakan antara lemak tepu dan lemak tak tepu." }
+          ]},
+          { sk: "5.5 Minyak Sawit", sps: [
+            { code: "5.5.1", desc: "Memerihalkan struktur buah kelapa sawit dan proses pengekstrakan minyak sawit." },
+            { code: "5.5.6", desc: "Menjalankan eksperimen menghasilkan sabun melalui proses saponifikasi." }
+          ]},
+          { sk: "6.1 Sel Elektrolitik", sps: [
+            { code: "6.1.1", desc: "Memahami elektrolisis." },
+            { code: "6.1.2", desc: "Menjalankan eksperimen untuk mengkaji proses elektrolisis bagi sebatian ion." },
+            { code: "6.1.4", desc: "Berkomunikasi mengenai aplikasi elektrolisis dalam industri." }
+          ]},
+          { sk: "6.2 Sel Kimia", sps: [
+            { code: "6.2.1", desc: "Menerangkan perubahan tenaga dalam sel kimia ringkas." },
+            { code: "6.2.2", desc: "Menjana idea tentang aplikasi konsep sel kimia dalam menghasilkan tenaga elektrik." }
+          ]},
+          { sk: "7.1 Pembentukan Imej oleh Kanta", sps: [
+            { code: "7.1.1", desc: "Memerihalkan kanta cembung sebagai kanta penumpu dan kanta cekung sebagai kanta pencapah." },
+            { code: "7.1.2", desc: "Menentukan panjang fokus bagi suatu kanta cembung menggunakan objek jauh." },
+            { code: "7.1.3", desc: "Menentukan ciri imej melalui gambar rajah sinar untuk imej yang dibentuk oleh kanta." }
+          ]},
+          { sk: "7.2 Peralatan Optik", sps: [
+            { code: "7.2.1", desc: "Memerihalkan pembentukan imej akhir oleh teleskop dan mikroskop." },
+            { code: "7.2.2", desc: "Mereka bentuk dan membina teleskop ringkas." }
+          ]},
+          { sk: "8.1 Tekanan dalam Bendalir", sps: [
+            { code: "8.1.1", desc: "Menjelaskan konsep tekanan dalam bendalir dalam suatu sistem yang tertutup (Prinsip Pascal)." },
+            { code: "8.1.2", desc: "Berkomunikasi mengenai aplikasi Prinsip Pascal dalam kehidupan harian." },
+            { code: "8.1.3", desc: "Menjelaskan perkaitan halaju bendalir dengan tekanan (Prinsip Bernoulli)." },
+            { code: "8.1.4", desc: "Berkomunikasi mengenai aplikasi Prinsip Bernoulli dalam kehidupan harian." }
+          ]},
+          { sk: "9.1 Satelit", sps: [
+            { code: "9.1.1", desc: "Menerangkan jenis-jenis orbit satelit (LEO, MEO, GEO, HEO, GSO)." },
+            { code: "9.1.3", desc: "Membuat perkaitan hubungan antara ketinggian orbit dengan halaju satelit." }
+          ]},
+          { sk: "9.2 Sistem Penentu Sejagat (GPS)", sps: [
+            { code: "9.2.1", desc: "Menerangkan tentang Sistem Penentu Sejagat (GPS)." },
+            { code: "9.2.2", desc: "Mengaplikasikan sistem koordinat GPS untuk tujuan navigasi." }
+          ]}
+        ]
+      };
+
+      const SQUADS = ["Apollo", "Orion", "Nebula", "Nova"];
+
+      let state = {
+        activeYear: "2027",
+        years: ["2026", "2027", "2028", "2029", "2030"],
+        classesByYear: {
+          "2026": { "5 DEDIKASI": [], "5 OPTIMIS": [], "4 DEDIKASI": [], "4 OPTIMIS": [], "1 INTELEK": [] },
+          "2027": JSON.parse(JSON.stringify(DEFAULT_2027)),
+          "2028": { "5 DEDIKASI": [], "5 OPTIMIS": [], "4 DEDIKASI": [], "4 OPTIMIS": [], "1 INTELEK": [] },
+          "2029": { "5 DEDIKASI": [], "5 OPTIMIS": [] },
+          "2030": { "5 DEDIKASI": [], "5 OPTIMIS": [] }
+        },
+        attendance: [],
+        rewards: {},
+        pbd: [],
+        exams: [],
+        latihan: [],
+        pdpc: [],
+        panitiaDocs: [],
+        panitiaHc: [],
+        panitiaDp: [],
+        panitiaTakwim: [
+          { year: "2027", tarikh: "2027-02-15", aktiviti: "Mesyuarat Panitia Sains Bil. 1/2027", penyelaras: "Intan Mastura", status: "Selesai" },
+          { year: "2027", tarikh: "2027-04-20", aktiviti: "Bengkel Teknik Menjawab Sains SPM (Kertas 2)", penyelaras: "Intan Mastura", status: "Dirancang" }
+        ],
+        panitiaMinit: [],
+        panitiaKewangan: [],
+        panitiaPlc: []
+      };
+
+      let attDraft = {};
+      let pbdDraft = {};
+      let examDraft = {};
+      let latDraft = {};
+      let plcPhotosDraft = ["", "", ""];
+      let bonusHidden = false;
+      let scannedIc = null;
+      let timerTotal = 180, timerLeft = 180, timerIv = null;
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function todayISO() {
+        return new Date().toISOString().slice(0, 10);
+      }
+
+      function setCloudStatus(text, colorCls) {
+        const badge = document.getElementById("cloud-status-badge");
+        const txt = document.getElementById("cloud-status-text");
+        if (txt) txt.textContent = text;
+        if (badge) {
+          badge.className = "flex items-center gap-1.5 border px-2.5 py-1 rounded-xl text-[11px] font-black " + colorCls;
+        }
+      }
+
+      async function pushToCloud(silent) {
+        if (!CLOUD_URL) return;
+        setCloudStatus("Menghantar ke Cloud...", "bg-amber-100 border-amber-400 text-amber-950");
+        try {
+          await fetch(CLOUD_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ state: state })
+          });
+          const jam = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" });
+          setCloudStatus("Cloud Disimpan (" + jam + ")", "bg-emerald-100 border-emerald-400 text-emerald-950");
+        } catch (err) {
+          setCloudStatus("Mod Luar Talian (Lokal)", "bg-rose-100 border-rose-400 text-rose-950");
+        }
+      }
+
+      async function pullFromCloud(notify) {
+        if (!CLOUD_URL) return;
+        setCloudStatus("Menyegerak Cloud...", "bg-amber-100 border-amber-400 text-amber-950");
+        try {
+          const res = await fetch(CLOUD_URL + "?t=" + Date.now());
+          const json = await res.json();
+          if (json && json.status === "ok" && json.data && typeof json.data === "object") {
+            state = Object.assign({}, state, json.data);
+            ensureRewards();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            refreshAll();
+            setCloudStatus("Cloud Segerak ✔", "bg-emerald-100 border-emerald-400 text-emerald-950");
+            if (notify) showToast("Data terkini berjaya ditarik daripada Google Sheet!");
+          } else {
+            setCloudStatus("Cloud Sedia (Tiada Data Lama)", "bg-sky-100 border-sky-400 text-sky-900");
+            if (notify) showToast("Tiada rekod lama dalam Google Sheet lagi. Portal menggunakan data semasa.");
+          }
+        } catch (err) {
+          setCloudStatus("Cloud Sedia", "bg-sky-100 border-sky-400 text-sky-900");
+        }
+      }
+
+      function showToast(msg) {
+        let el = document.getElementById("portal-toast");
+        if (!el) {
+          el = document.createElement("div");
+          el.id = "portal-toast";
+          el.className = "fixed bottom-5 right-5 z-50 bg-indigo-950 text-amber-300 border-2 border-amber-400 px-4 py-3 rounded-2xl text-xs font-black shadow-2xl transition-opacity duration-300 no-print";
+          document.body.appendChild(el);
+        }
+        el.textContent = msg;
+        el.style.opacity = "1";
+        clearTimeout(el._t);
+        el._t = setTimeout(() => { el.style.opacity = "0"; }, 3200);
+      }
+
+      function getClasses() {
+        if (!state.classesByYear || typeof state.classesByYear !== "object") state.classesByYear = {};
+        if (!state.classesByYear[state.activeYear]) state.classesByYear[state.activeYear] = {};
+        return state.classesByYear[state.activeYear];
+      }
+
+      function ensureRewards() {
+        if (!state.rewards || typeof state.rewards !== "object") state.rewards = {};
+        const yr = state.activeYear;
+        if (!state.rewards[yr]) state.rewards[yr] = {};
+        const classes = getClasses();
+        Object.keys(classes).forEach(cName => {
+          if (!state.rewards[yr][cName]) {
+            state.rewards[yr][cName] = {
+              points: {},
+              squads: {},
+              squadBonus: { Apollo: 0, Orion: 0, Nebula: 0, Nova: 0 }
+            };
+          }
+          const rew = state.rewards[yr][cName];
+          if (!rew.points) rew.points = {};
+          if (!rew.squads) rew.squads = {};
+          if (!rew.squadBonus) rew.squadBonus = { Apollo: 0, Orion: 0, Nebula: 0, Nova: 0 };
+          classes[cName].forEach((st, idx) => {
+            if (typeof rew.points[st.ic] !== "number") rew.points[st.ic] = 0;
+            if (!rew.squads[st.ic]) rew.squads[st.ic] = SQUADS[idx % SQUADS.length];
+          });
+        });
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              state = Object.assign({}, state, parsed);
+            }
+          }
+        } catch (e) {}
+        if (!Array.isArray(state.years) || state.years.length === 0) {
+          state.years = ["2026", "2027", "2028", "2029", "2030"];
+        }
+        if (!state.activeYear || !state.years.includes(String(state.activeYear))) {
+          state.activeYear = "2027";
+        }
+        ensureRewards();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        if (typeof updateDashboard === "function") updateDashboard();
+        pushToCloud(true);
+      }
+
+      function compressImageFile(file, maxW, quality) {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onload = function () {
+              const scale = img.width > maxW ? (maxW / img.width) : 1;
+              const canvas = document.createElement("canvas");
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL("image/jpeg", quality || 0.72));
+            };
+            img.onerror = function () { resolve(""); };
+            img.src = ev.target.result;
+          };
+          reader.onerror = function () { resolve(""); };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function populateYearSelect() {
+        const sel = document.getElementById("sel-year");
+        sel.innerHTML = state.years.map(y => `<option value="${y}" ${y === state.activeYear ? "selected" : ""}>${y}</option>`).join("");
+        document.querySelectorAll(".yr-label").forEach(el => { el.textContent = state.activeYear; });
+        const badge = document.getElementById("topbar-year-badge");
+        if (badge) badge.textContent = "Sesi " + state.activeYear;
+      }
+
+      function populateClassSelects() {
+        const classes = Object.keys(getClasses());
+        const ids = ["att-kelas", "rew-kelas", "pbd-kelas", "exam-kelas", "lat-kelas", "murid-kelas-sel"];
+        ids.forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const prev = el.value;
+          const isPbd = id === "pbd-kelas";
+          el.innerHTML = (isPbd ? `<option value="">Pilih kelas</option>` : "") +
+            classes.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+          if (prev && classes.includes(prev)) {
+            el.value = prev;
+          } else if (!isPbd && classes.length > 0) {
+            el.value = classes[0];
+          }
+        });
+      }
+
+      // ==================== DASHBOARD ====================
+      function updateDashboard() {
+        const classes = getClasses();
+        let totalMurid = 0;
+        Object.values(classes).forEach(arr => { totalMurid += arr.length; });
+        document.getElementById("dash-murid").textContent = totalMurid;
+
+        const attYr = (state.attendance || []).filter(a => a.year === state.activeYear);
+        document.getElementById("dash-att-sub").textContent = attYr.length + " Rekod Disimpan";
+        if (attYr.length > 0) {
+          let h = 0, t = 0;
+          attYr.forEach(a => {
+            Object.values(a.records || {}).forEach(r => {
+              t++;
+              if (r.status === "Hadir") h++;
+            });
+          });
+          document.getElementById("dash-att").textContent = t ? Math.round((h / t) * 100) + "%" : "100%";
+        } else {
+          document.getElementById("dash-att").textContent = "100%";
+        }
+
+        const pbdYr = (state.pbd || []).filter(p => p.year === state.activeYear);
+        document.getElementById("dash-pbd-sub").textContent = pbdYr.length + " Pentaksiran Direkod";
+
+        const kewYr = (state.panitiaKewangan || []).filter(k => k.year === state.activeYear);
+        let masuk = 0, keluar = 0;
+        kewYr.forEach(k => {
+          const val = parseFloat(k.amaun) || 0;
+          if (k.jenis === "Peruntukan Masuk") masuk += val; else keluar += val;
+        });
+        document.getElementById("dash-pcg").textContent = "RM " + (masuk - keluar).toFixed(2);
+
+        const takPreview = document.getElementById("dash-takwim-preview");
+        const takYr = (state.panitiaTakwim || []).filter(t => t.year === state.activeYear);
+        if (takYr.length === 0) {
+          takPreview.innerHTML = `<div class="text-slate-400 italic">Tiada aktiviti takwim direkodkan bagi sesi ${state.activeYear}.</div>`;
+        } else {
+          takPreview.innerHTML = takYr.slice(0, 4).map(t => `
+            <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex justify-between items-center gap-2">
+              <div>
+                <div class="font-extrabold text-indigo-950">${esc(t.aktiviti)}</div>
+                <div class="text-[11px] text-slate-600">${esc(t.tarikh)} • ${esc(t.penyelaras)}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg text-[10px] font-black ${t.status === 'Selesai' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${esc(t.status)}</span>
+            </div>
+          `).join("");
+        }
+      }
+
+      // ==================== KEHADIRAN ====================
+      function updateMasaTamat() {
+        const mula = document.getElementById("att-mula").value;
+        const [hh, mm] = mula.split(":").map(Number);
+        const endH = hh + 1;
+        const pad = n => String(n).padStart(2, "0");
+        const suffix = endH < 12 ? "Pagi" : (endH === 12 ? "Tengah Hari" : "Petang");
+        const dispH = endH > 12 ? endH - 12 : endH;
+        document.getElementById("att-tamat").value = `${pad(dispH)}:${pad(mm)} ${suffix}`;
+      }
+
+      function renderAttendanceTable() {
+        const kelas = document.getElementById("att-kelas").value;
+        const students = getClasses()[kelas] || [];
+        const tbody = document.getElementById("att-tbody");
+        students.forEach(s => {
+          if (!attDraft[s.ic]) attDraft[s.ic] = { status: "Hadir", note: "" };
+        });
+
+        if (students.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-500 font-bold">Tiada murid berdaftar dalam kelas ${esc(kelas)}.</td></tr>`;
+        } else {
+          tbody.innerHTML = students.map((s, i) => {
+            const cur = attDraft[s.ic];
+            return `
+              <tr class="hover:bg-indigo-50/40">
+                <td class="p-3 text-center font-bold">${i + 1}</td>
+                <td class="p-3 font-extrabold text-indigo-950">${esc(s.nama)}</td>
+                <td class="p-3 text-xs font-mono text-slate-600">${esc(s.ic)}</td>
+                <td class="p-3">
+                  <div class="flex gap-2">
+                    <button type="button" data-ic="${esc(s.ic)}" data-st="Hadir" class="att-st-btn px-3 py-1.5 rounded-xl text-xs font-black ${cur.status === 'Hadir' ? 'bg-emerald-600 text-white shadow' : 'bg-slate-100 text-slate-600'}">✅ Hadir</button>
+                    <button type="button" data-ic="${esc(s.ic)}" data-st="Tidak Hadir" class="att-st-btn px-3 py-1.5 rounded-xl text-xs font-black ${cur.status === 'Tidak Hadir' ? 'bg-rose-600 text-white shadow' : 'bg-slate-100 text-slate-600'}">❌ Tidak Hadir</button>
+                  </div>
+                </td>
+                <td class="p-3">
+                  <input type="text" data-ic="${esc(s.ic)}" value="${esc(cur.note)}" placeholder="Cth: Wakil Sekolah / Cuti Sakit" class="att-note-inp w-full border border-indigo-200 rounded-xl px-3 py-1.5 text-xs font-semibold" />
+                </td>
+              </tr>
+            `;
+          }).join("");
+        }
+
+        let hadir = 0, th = 0;
+        students.forEach(s => {
+          if (attDraft[s.ic].status === "Hadir") hadir++; else th++;
+        });
+        document.getElementById("att-stats").innerHTML = `
+          <span class="bg-indigo-100 text-indigo-950 px-3 py-1 rounded-xl">Jumlah: ${students.length}</span>
+          <span class="bg-emerald-100 text-emerald-900 px-3 py-1 rounded-xl">✅ Hadir: ${hadir}</span>
+          <span class="bg-rose-100 text-rose-900 px-3 py-1 rounded-xl">❌ Tidak Hadir: ${th}</span>
+        `;
+        renderAttendanceHistory();
+      }
+
+      function renderAttendanceHistory() {
+        const tbody = document.getElementById("att-hist-tbody");
+        const list = (state.attendance || []).filter(a => a.year === state.activeYear);
+        if (list.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-400 text-xs font-bold">Belum ada rekod kehadiran disimpan.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = list.map((a, idx) => {
+          const vals = Object.values(a.records || {});
+          const h = vals.filter(v => v.status === "Hadir").length;
+          return `
+            <tr>
+              <td class="p-2.5 font-bold">${esc(a.tarikh)}</td>
+              <td class="p-2.5 font-extrabold text-indigo-950">${esc(a.kelas)}</td>
+              <td class="p-2.5 text-xs">${esc(a.masa)}</td>
+              <td class="p-2.5 font-bold text-emerald-700">${h} / ${vals.length}</td>
+              <td class="p-2.5 text-right">
+                <button type="button" data-idx="${idx}" class="att-del bg-rose-100 text-rose-700 px-2.5 py-1 rounded-lg text-xs font-extrabold">Padam</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // ==================== REWARD BOARD ====================
+      function renderRewardBoard() {
+        ensureRewards();
+        const kelas = document.getElementById("rew-kelas").value;
+        const students = getClasses()[kelas] || [];
+        const rew = state.rewards[state.activeYear][kelas] || { points: {}, squads: {}, squadBonus: {} };
+
+        const indGrid = document.getElementById("rew-ind-grid");
+        indGrid.innerHTML = students.map(s => {
+          const pts = rew.points[s.ic] || 0;
+          const sq = rew.squads[s.ic] || "Apollo";
+          return `
+            <div class="bg-slate-900/90 border-2 border-cyan-400/60 rounded-2xl p-3.5 flex flex-col justify-between gap-2.5">
+              <div>
+                <div class="flex justify-between items-start gap-2">
+                  <div class="font-extrabold text-xs text-white leading-snug">${esc(s.nama)}</div>
+                  <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-lg text-xs font-black shrink-0">💎 ${pts}</span>
+                </div>
+                <div class="mt-2">
+                  <select data-ic="${esc(s.ic)}" class="rew-sq-sel bg-slate-800 text-cyan-300 border border-cyan-500/50 rounded-lg px-2 py-1 text-[11px] font-bold w-full">
+                    ${SQUADS.map(q => `<option value="${q}" ${q === sq ? "selected" : ""}>🚀 Skuad ${q}</option>`).join("")}
+                  </select>
+                </div>
+              </div>
+              <div class="flex gap-1.5 pt-1">
+                <button type="button" data-ic="${esc(s.ic)}" data-delta="1" class="rew-pt-btn flex-1 bg-emerald-500 hover:bg-emerald-600 text-white py-1.5 rounded-lg text-xs font-black">+1</button>
+                <button type="button" data-ic="${esc(s.ic)}" data-delta="3" class="rew-pt-btn flex-1 bg-cyan-500 hover:bg-cyan-600 text-slate-950 py-1.5 rounded-lg text-xs font-black">+3</button>
+                <button type="button" data-ic="${esc(s.ic)}" data-delta="-1" class="rew-pt-btn px-2.5 bg-rose-600 hover:bg-rose-700 text-white py-1.5 rounded-lg text-xs font-black">-1</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const sqGrid = document.getElementById("rew-squad-grid");
+        sqGrid.innerHTML = SQUADS.map(sq => {
+          const members = students.filter(s => (rew.squads[s.ic] || "Apollo") === sq);
+          const indSum = members.reduce((acc, m) => acc + (rew.points[m.ic] || 0), 0);
+          const bonus = rew.squadBonus[sq] || 0;
+          const total = indSum + bonus;
+          return `
+            <div class="bg-slate-900/90 border-2 border-amber-400/70 rounded-2xl p-4 space-y-3">
+              <div class="flex justify-between items-center">
+                <div class="font-black text-base text-amber-300">🚀 Skuad ${sq}</div>
+                <div class="bg-cyan-400 text-slate-950 px-2.5 py-1 rounded-xl text-xs font-black">💎 ${total}</div>
+              </div>
+              <div class="text-[11px] text-cyan-200 font-bold">Ahli: ${members.length} murid • Bonus Skuad: +${bonus}</div>
+              <div class="flex gap-2">
+                <button type="button" data-sq="${sq}" data-delta="5" class="rew-sq-bonus flex-1 bg-emerald-500 text-white py-1.5 rounded-xl text-xs font-black">+5 Skuad</button>
+                <button type="button" data-sq="${sq}" data-delta="-5" class="rew-sq-bonus px-3 bg-rose-600 text-white py-1.5 rounded-xl text-xs font-black">-5</button>
+              </div>
+              <div class="space-y-1 max-h-40 overflow-y-auto border-t border-white/10 pt-2">
+                ${members.map(m => `<div class="text-[11px] text-slate-200 flex justify-between"><span>${esc(m.nama)}</span><span class="text-amber-300 font-bold">${rew.points[m.ic] || 0}</span></div>`).join("") || `<div class="text-xs text-slate-400 italic">Tiada ahli</div>`}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const ranked = students.map(s => ({ nama: s.nama, pts: rew.points[s.ic] || 0, sq: rew.squads[s.ic] || "Apollo" })).sort((a, b) => b.pts - a.pts);
+        const top3 = ranked.slice(0, 3);
+        const medals = ["🥇 JUARA 1", "🥈 NAIB JUARA", "🥉 TEMPAT KE-3"];
+        document.getElementById("podium-top3").innerHTML = top3.map((r, idx) => `
+          <div class="bg-gradient-to-b from-amber-400/20 to-slate-900 border-2 border-amber-400 rounded-2xl p-4 text-center">
+            <div class="text-xs font-black text-amber-300">${medals[idx]}</div>
+            <div class="font-black text-sm text-white mt-2">${esc(r.nama)}</div>
+            <div class="text-xs text-cyan-300 mt-1">Skuad ${esc(r.sq)}</div>
+            <div class="text-2xl font-black text-amber-300 mt-2">💎 ${r.pts} Kristal</div>
+          </div>
+        `).join("");
+
+        document.getElementById("podium-list").innerHTML = ranked.map((r, i) => `
+          <div class="flex justify-between items-center text-xs py-1.5 border-b border-white/10">
+            <span><strong class="text-amber-300">#${i + 1}</strong> ${esc(r.nama)} <span class="text-cyan-300">(${esc(r.sq)})</span></span>
+            <span class="font-black text-amber-300">💎 ${r.pts}</span>
+          </div>
+        `).join("");
+      }
+
+      // ==================== REKOD PBD ====================
+      function renderPbdSkAndSp() {
+        const subjek = document.getElementById("pbd-subjek").value;
+        const skList = DSKP_DATA[subjek] || [];
+        const skSel = document.getElementById("pbd-sk");
+        const prevSk = skSel.value;
+        skSel.innerHTML = skList.map((item, i) => `<option value="${i}">${esc(item.sk)}</option>`).join("");
+        if (prevSk && skList[prevSk]) skSel.value = prevSk;
+
+        const chosen = skList[Number(skSel.value) || 0];
+        const spBox = document.getElementById("pbd-sp-cards");
+        if (!chosen) {
+          spBox.innerHTML = `<div class="text-xs text-slate-500">Tiada Standard Pembelajaran.</div>`;
+          return;
+        }
+        spBox.innerHTML = chosen.sps.map(sp => `
+          <label class="flex items-start gap-2.5 bg-white/95 border-2 border-amber-400 rounded-xl p-3 cursor-pointer shadow-sm hover:border-amber-600">
+            <input type="checkbox" value="${esc(sp.code + ' ' + sp.desc)}" checked class="pbd-sp-chk mt-1 w-4 h-4 accent-amber-600" />
+            <div class="text-xs leading-relaxed">
+              <span class="font-black text-amber-900 bg-amber-100 px-1.5 py-0.5 rounded">${esc(sp.code)}</span>
+              <span class="font-bold text-slate-800 ml-1">${esc(sp.desc)}</span>
+            </div>
+          </label>
+        `).join("");
+      }
+
+      function getTpPillClass(tp) {
+        if (tp === "TP 1") return "tp-pill-1";
+        if (tp === "TP 2") return "tp-pill-2";
+        if (tp === "TP 3") return "tp-pill-3";
+        if (tp === "TP 4") return "tp-pill-4";
+        if (tp === "TP 5") return "tp-pill-5";
+        if (tp === "TP 6") return "tp-pill-6";
+        return "tp-pill-td";
+      }
+
+      function renderPbdTable() {
+        const kelas = document.getElementById("pbd-kelas").value;
+        const tbody = document.getElementById("pbd-tbody");
+        if (!kelas) {
+          tbody.innerHTML = `<tr><td colspan="3" class="p-6 text-center text-slate-500 font-bold">Sila pilih kelas terlebih dahulu untuk merekod Tahap Penguasaan (TP).</td></tr>`;
+          renderPbdHistory();
+          return;
+        }
+        const students = getClasses()[kelas] || [];
+        const tps = ["TP 1", "TP 2", "TP 3", "TP 4", "TP 5", "TP 6", "TD"];
+        students.forEach(s => {
+          if (!pbdDraft[s.ic]) pbdDraft[s.ic] = "TP 4";
+        });
+
+        if (students.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="3" class="p-6 text-center text-slate-500 font-bold">Tiada murid berdaftar dalam kelas ${esc(kelas)}.</td></tr>`;
+        } else {
+          tbody.innerHTML = students.map((s, idx) => {
+            const cur = pbdDraft[s.ic];
+            return `
+              <tr class="hover:bg-amber-50/40">
+                <td class="p-3 text-center font-bold">${idx + 1}</td>
+                <td class="p-3 font-extrabold text-indigo-950">${esc(s.nama)}</td>
+                <td class="p-3">
+                  <div class="flex flex-wrap gap-1.5">
+                    ${tps.map(tp => `
+                      <button type="button" data-ic="${esc(s.ic)}" data-tp="${tp}" class="pbd-tp-btn ${getTpPillClass(tp)} ${cur === tp ? 'active' : 'opacity-65'} px-3 py-1 rounded-xl text-xs font-black transition">${tp}</button>
+                    `).join("")}
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join("");
+        }
+        renderPbdHistory();
+      }
+
+      function renderPbdHistory() {
+        const tbody = document.getElementById("pbd-hist-tbody");
+        const list = (state.pbd || []).filter(p => p.year === state.activeYear);
+        if (list.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400 text-xs font-bold">Belum ada rekod PBD disimpan.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = list.map((p, idx) => `
+          <tr>
+            <td class="p-2.5 font-bold">${esc(p.tarikh)}</td>
+            <td class="p-2.5 text-xs font-extrabold text-indigo-900">${esc(p.subjek)}</td>
+            <td class="p-2.5 text-xs font-bold">${esc(p.sk)}</td>
+            <td class="p-2.5 text-xs">${esc(p.kemahiran)}</td>
+            <td class="p-2.5 font-extrabold">${esc(p.kelas)}</td>
+            <td class="p-2.5 text-right">
+              <button type="button" data-idx="${idx}" class="pbd-del bg-rose-100 text-rose-700 px-2.5 py-1 rounded-lg text-xs font-extrabold">Padam</button>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      // ==================== PEPERIKSAAN ====================
+      function calcGrade(mark) {
+        if (mark >= 90) return "A+";
+        if (mark >= 80) return "A";
+        if (mark >= 70) return "A-";
+        if (mark >= 65) return "B+";
+        if (mark >= 60) return "B";
+        if (mark >= 55) return "C+";
+        if (mark >= 50) return "C";
+        if (mark >= 45) return "D";
+        if (mark >= 40) return "E";
+        return "G";
+      }
+
+      function renderExamTable() {
+        const kelas = document.getElementById("exam-kelas").value;
+        const students = getClasses()[kelas] || [];
+        const tbody = document.getElementById("exam-tbody");
+        students.forEach(s => {
+          if (!examDraft[s.ic]) examDraft[s.ic] = { asal: "", bonus: "" };
+        });
+
+        if (students.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500 font-bold">Tiada murid berdaftar dalam kelas ${esc(kelas)}.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = students.map((s, idx) => {
+          const d = examDraft[s.ic];
+          const asalNum = parseFloat(d.asal);
+          const bonusNum = parseFloat(d.bonus) || 0;
+          const hasMark = !isNaN(asalNum);
+          const total = hasMark ? Math.min(100, asalNum + bonusNum) : "-";
+          const gred = hasMark ? calcGrade(total) : "-";
+          return `
+            <tr class="hover:bg-indigo-50/40">
+              <td class="p-3 text-center font-bold">${idx + 1}</td>
+              <td class="p-3 font-extrabold text-indigo-950">${esc(s.nama)}</td>
+              <td class="p-3 text-center">
+                <input type="number" min="0" max="100" data-ic="${esc(s.ic)}" value="${esc(d.asal)}" placeholder="0-100" class="ex-asal w-24 text-center border-2 border-indigo-200 rounded-xl px-2 py-1 text-sm font-black" />
+              </td>
+              <td class="p-3 text-center bonus-col">
+                <input type="number" min="0" max="50" data-ic="${esc(s.ic)}" value="${esc(d.bonus)}" placeholder="0" class="ex-bonus w-24 text-center border-2 border-purple-200 bg-purple-50/50 rounded-xl px-2 py-1 text-sm font-black text-purple-900" />
+              </td>
+              <td class="p-3 text-center font-black text-indigo-950" id="ex-tot-${esc(s.ic)}">${total}</td>
+              <td class="p-3 text-center font-black text-blue-700" id="ex-grd-${esc(s.ic)}">${gred}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // ==================== SEMAKAN LATIHAN ====================
+      function renderLatihanTable() {
+        const kelas = document.getElementById("lat-kelas").value;
+        const students = getClasses()[kelas] || [];
+        const tbody = document.getElementById("lat-tbody");
+        students.forEach(s => {
+          if (!latDraft[s.ic]) latDraft[s.ic] = { status: "Hantar & Lengkap", note: "" };
+        });
+
+        if (students.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-500 font-bold">Tiada murid berdaftar dalam kelas ${esc(kelas)}.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = students.map((s, idx) => {
+          const cur = latDraft[s.ic];
+          return `
+            <tr>
+              <td class="p-3 text-center font-bold">${idx + 1}</td>
+              <td class="p-3 font-extrabold text-indigo-950">${esc(s.nama)}</td>
+              <td class="p-3">
+                <select data-ic="${esc(s.ic)}" class="lat-st-sel border-2 border-indigo-200 rounded-xl px-2.5 py-1.5 text-xs font-bold w-full">
+                  <option value="Hantar & Lengkap" ${cur.status === "Hantar & Lengkap" ? "selected" : ""}>✅ Hantar &amp; Lengkap</option>
+                  <option value="Hantar Tidak Lengkap" ${cur.status === "Hantar Tidak Lengkap" ? "selected" : ""}>⚠️ Hantar Tidak Lengkap</option>
+                  <option value="Belum Hantar" ${cur.status === "Belum Hantar" ? "selected" : ""}>❌ Belum Hantar</option>
+                </select>
+              </td>
+              <td class="p-3">
+                <input type="text" data-ic="${esc(s.ic)}" value="${esc(cur.note)}" placeholder="Catatan semakan..." class="lat-note-inp w-full border border-indigo-200 rounded-xl px-3 py-1.5 text-xs font-semibold" />
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // ==================== BAHAN PDPC ====================
+      function renderPdpcGrid() {
+        const filter = document.getElementById("pdpc-filter").value;
+        const grid = document.getElementById("pdpc-grid");
+        const list = (state.pdpc || []).filter(item => filter === "ALL" || item.ting === filter);
+        if (list.length === 0) {
+          grid.innerHTML = `<div class="col-span-full p-6 text-center text-slate-400 text-xs font-bold border-2 border-dashed border-slate-200 rounded-2xl">Belum ada bahan PdPc dimuat naik bagi kategori ini.</div>`;
+          return;
+        }
+        grid.innerHTML = list.map((item, idx) => `
+          <div class="border-2 border-indigo-100 rounded-2xl p-4 bg-indigo-50/30 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex justify-between items-center gap-2 mb-1.5">
+                <span class="bg-indigo-950 text-amber-300 px-2.5 py-0.5 rounded-lg text-[10px] font-black">${esc(item.ting)}</span>
+                <span class="text-[11px] font-bold text-slate-500">${esc(item.tarikh)}</span>
+              </div>
+              <div class="font-black text-sm text-indigo-950">${esc(item.tajuk)}</div>
+              <div class="text-xs font-semibold text-slate-600 mt-1">${esc(item.jenis)}</div>
+              ${item.fileName ? `<div class="mt-2 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">📎 ${esc(item.fileName)}</div>` : ""}
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-indigo-100">
+              ${item.fileData ? `<a href="${item.fileData}" download="${esc(item.fileName || 'bahan_pdpc')}" class="bg-emerald-600 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold">⬇️ Muat Turun Fail</a>` : ""}
+              ${item.url ? `<a href="${esc(item.url)}" target="_blank" rel="noopener" class="bg-blue-600 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold">🔗 Buka Pautan</a>` : ""}
+              <button type="button" data-idx="${idx}" class="pdpc-del bg-rose-100 text-rose-700 px-3 py-1.5 rounded-xl text-xs font-extrabold ml-auto">Padam</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // ==================== PANITIA SAINS ====================
+      function renderPanitiaAll() {
+        const yr = state.activeYear;
+
+        const docList = document.getElementById("pan-doc-list");
+        const docs = (state.panitiaDocs || []).filter(d => d.year === yr);
+        docList.innerHTML = docs.length === 0
+          ? `<div class="text-xs text-slate-400 font-bold">Tiada fail induk dimuat naik lagi.</div>`
+          : docs.map((d, idx) => `
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border border-indigo-100 bg-indigo-50/40">
+              <div>
+                <div class="font-extrabold text-sm text-indigo-950">${esc(d.tajuk)}</div>
+                <div class="text-xs text-slate-600">${esc(d.kat)} • ${esc(d.tarikh)} ${d.fileName ? `• 📎 ${esc(d.fileName)}` : ""}</div>
+              </div>
+              <div class="flex gap-2">
+                ${d.fileData ? `<a href="${d.fileData}" download="${esc(d.fileName || 'dokumen')}" class="bg-emerald-600 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold">⬇️ Muat Turun</a>` : ""}
+                <button type="button" data-idx="${idx}" class="pan-doc-del bg-rose-100 text-rose-700 px-3 py-1.5 rounded-xl text-xs font-extrabold">Padam</button>
+              </div>
+            </div>
+          `).join("");
+
+        const hcTbody = document.getElementById("hc-tbody");
+        const hcs = (state.panitiaHc || []).filter(h => h.year === yr);
+        hcTbody.innerHTML = hcs.length === 0
+          ? `<tr><td colspan="6" class="p-4 text-center text-slate-400 text-xs font-bold">Belum ada rekod Headcount.</td></tr>`
+          : hcs.map((h, idx) => `
+            <tr>
+              <td class="p-2.5 font-extrabold text-indigo-950">${esc(h.ting)}</td>
+              <td class="p-2.5 font-bold">${esc(h.tov)}</td>
+              <td class="p-2.5 font-bold">${esc(h.otr1)}</td>
+              <td class="p-2.5 font-bold">${esc(h.otr2)}</td>
+              <td class="p-2.5 font-black text-emerald-700">${esc(h.etr)}</td>
+              <td class="p-2.5 text-right"><button type="button" data-idx="${idx}" class="hc-del bg-rose-100 text-rose-700 px-2.5 py-1 rounded-lg text-xs font-extrabold">Padam</button></td>
+            </tr>
+          `).join("");
+
+        const dpList = document.getElementById("dp-list");
+        const dps = (state.panitiaDp || []).filter(d => d.year === yr);
+        dpList.innerHTML = dps.length === 0
+          ? `<div class="text-xs text-slate-400 font-bold">Tiada rekod Dialog Prestasi.</div>`
+          : dps.map((d, idx) => `
+            <div class="p-3.5 rounded-xl border border-purple-200 bg-purple-50/40 space-y-1">
+              <div class="flex justify-between items-center">
+                <div class="font-black text-sm text-purple-950">${esc(d.tajuk)}</div>
+                <button type="button" data-idx="${idx}" class="dp-del bg-rose-100 text-rose-700 px-2.5 py-1 rounded-lg text-xs font-extrabold">Padam</button>
+              </div>
+              <div class="text-xs"><strong>Isu:</strong> ${esc(d.isu)}</div>
+              <div class="text-xs"><strong>Punca:</strong> ${esc(d.punca)}</div>
+              <div class="text-xs text-emerald-800"><strong>Intervensi:</strong> ${esc(d.intervensi)}</div>
+            </div>
+          `).join("");
+
+        const takTbody = document.getElementById("tak-tbody");
+        const taks = (state.panitiaTakwim || []).filter(t => t.year === yr);
+        takTbody.innerHTML = taks.length === 0
+          ? `<tr><td colspan="5" class="p-4 text-center text-slate-400 text-xs font-bold">Tiada takwim bagi sesi ${yr}.</td></tr>`
+          : taks.map((t, idx) => `
+            <tr>
+              <td class="p-2.5 font-bold">${esc(t.tarikh)}</td>
+              <td class="p-2.5 font-extrabold text-indigo-950">${esc(t.aktiviti)}</td>
+              <td class="p-2.5 text-xs">${esc(t.penyelaras)}</td>
+              <td class="p-2.5">
+                <button type="button" data-idx="${idx}" class="tak-toggle px-2.5 py-1 rounded-lg text-xs font-black ${t.status === 'Selesai' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${esc(t.status)}</button>
+              </td>
+              <td class="p-2.5 text-right"><button type="button" data-idx="${idx}" class="tak-del bg-rose-100 text-rose-700 px-2.5 py-1 rounded-lg text-xs font-extrabold">Padam</button></td>
+            </tr>
+          `).join("");
+
+        const minList = document.getElementById("min-list");
+        const mins = (state.panitiaMinit || []).filter(m => m.year === yr);
+        minList.innerHTML = mins.length === 0
+          ? `<div class="text-xs text-slate-400 font-bold">Belum ada minit mesyuarat dimuat naik.</div>`
+          : mins.map((m, idx) => `
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border border-indigo-100 bg-slate-50">
+              <div>
+                <div class="font-black text-sm text-indigo-950">${esc(m.bil)} (${esc(m.tarikh)})</div>
+                <div class="text-xs text-slate-700">${esc(m.agenda)} ${m.fileName ? `• 📎 ${esc(m.fileName)}` : ""}</div>
+              </div>
+              <div class="flex gap-2">
+                ${m.fileData ? `<a href="${m.fileData}" download="${esc(m.fileName || 'minit')}" class="bg-emerald-600 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold">⬇️ Muat Turun</a>` : ""}
+                <button type="button" data-idx="${idx}" class="min-del bg-rose-100 text-rose-700 px-3 py-1.5 rounded-xl text-xs font-extrabold">Padam</button>
+              </div>
+            </div>
+          `).join("");
+
+        const kewTbody = document.getElementById("kew-tbody");
+        const kews = (state.panitiaKewangan || []).filter(k => k.year === yr);
+        let masuk = 0, keluar = 0;
+        kews.forEach(k => {
+          const val = parseFloat(k.amaun) || 0;
+          if (k.jenis === "Peruntukan Masuk") masuk += val; else keluar += val;
+        });
+        document.getElementById("pcg-summary").textContent = `Masuk: RM ${masuk.toFixed(2)} | Belanja: RM ${keluar.toFixed(2)} | Baki: RM ${(masuk - keluar).toFixed(2)}`;
+        kewTbody.innerHTML = kews.length === 0
+          ? `<tr><td colspan="5" class="p-4 text-center text-slate-400 text-xs font-bold">Belum ada transaksi PCG.</td></tr>`
+          : kews.map((k, idx) => `
+            <tr>
+              <td class="p-2.5 font-bold">${esc(k.tarikh)}</td>
+              <td class="p-2.5 text-xs font-black ${k.jenis === 'Peruntukan Masuk' ? 'text-emerald-700' : 'text-rose-700'}">${esc(k.jenis)}</td>
+              <td class="p-2.5 text-xs font-semibold">${esc(k.butiran)}</td>
+              <td class="p-2.5 text-right font-black">RM ${(parseFloat(k.amaun) || 0).toFixed(2)}</td>
+              <td class="p-2.5 text-right"><button type="button" data-idx="${idx}" class="kew-del bg-rose-100 text-rose-700 px-2.5 py-1 rounded-lg text-xs font-extrabold">Padam</button></td>
+            </tr>
+          `).join("");
+
+        renderPlcPhotoPreviews();
+        const plcList = document.getElementById("plc-list");
+        const plcs = (state.panitiaPlc || []).filter(p => p.year === yr);
+        plcList.innerHTML = plcs.length === 0
+          ? `<div class="text-xs text-slate-400 font-bold">Tiada rekod OPR PLC disimpan bagi sesi ${yr}.</div>`
+          : plcs.map((p, idx) => {
+            const fotoCount = (p.photos || []).filter(Boolean).length;
+            return `
+              <div class="p-3.5 rounded-xl border border-indigo-100 bg-indigo-50/40 flex flex-wrap justify-between items-center gap-2">
+                <div>
+                  <div class="font-black text-sm text-indigo-950">${esc(p.tajuk)} <span class="ml-1 text-[11px] bg-amber-200 text-amber-950 px-2 py-0.5 rounded-lg">📸 ${fotoCount}/3 Foto</span></div>
+                  <div class="text-xs text-slate-600 mt-0.5">${esc(p.tarikhMasa)} • ${esc(p.tempat)}</div>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" data-idx="${idx}" class="plc-load bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold">📂 Muat ke Borang</button>
+                  <button type="button" data-idx="${idx}" class="plc-print-saved bg-slate-900 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold">🖨️ Cetak A4</button>
+                  <button type="button" data-idx="${idx}" class="plc-del bg-rose-100 text-rose-700 px-3 py-1.5 rounded-xl text-xs font-extrabold">Padam</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+      }
+
+      function renderPlcPhotoPreviews() {
+        for (let i = 0; i < 3; i++) {
+          const box = document.getElementById("plc-prev-" + i);
+          if (!box) continue;
+          if (plcPhotosDraft[i]) {
+            box.innerHTML = `<img src="${plcPhotosDraft[i]}" alt="Foto ${i + 1}" class="w-full h-full object-cover" />`;
+          } else {
+            box.innerHTML = `Tiada Gambar ${i + 1}`;
+          }
+        }
+      }
+
+      function getCurrentOprData() {
+        return {
+          year: state.activeYear,
+          unit: document.getElementById("plc-unit").value.trim() || "PANITIA SAINS SMK BIDOR",
+          tajuk: document.getElementById("plc-tajuk").value.trim() || "LAPORAN PROGRAM PANITIA SAINS",
+          tarikhMasa: document.getElementById("plc-tarikh-masa").value.trim(),
+          tempat: document.getElementById("plc-tempat").value.trim(),
+          huraian: document.getElementById("plc-huraian").value.trim(),
+          sasaran: document.getElementById("plc-sasaran").value.trim(),
+          objektif: document.getElementById("plc-objektif").value.trim(),
+          refleksi: document.getElementById("plc-refleksi").value.trim(),
+          cadangan: document.getElementById("plc-cadangan").value.trim(),
+          tarikhSedia: document.getElementById("plc-tarikh-sedia").value.trim(),
+          photos: plcPhotosDraft.slice(0, 3)
+        };
+      }
+
+      function nl2brEsc(str) {
+        return esc(str).replace(/\n/g, "<br>");
+      }
+
+      function printOprDocument(opr) {
+        const photos = (opr.photos || []).filter(Boolean);
+        const fotoCells = [0, 1, 2].map(idx => {
+          const src = (opr.photos || [])[idx];
+          if (src) {
+            return `<td style="width:33.33%;padding:4px;text-align:center;background:#f8fafc;">
+              <img src="${src}" style="width:100%;height:145px;object-fit:cover;border:1px solid #94a3b8;border-radius:4px;display:block;margin:0 auto;" />
+            </td>`;
+          }
+          return `<td style="width:33.33%;padding:4px;text-align:center;background:#f8fafc;height:145px;color:#94a3b8;font-size:8pt;vertical-align:middle;">[Ruang Foto ${idx + 1}]</td>`;
+        }).join("");
+
+        const html = `
+          <div style="font-family:Inter,Arial,sans-serif;color:#0f172a;">
+            <!-- Header Rasmi SMK Bidor -->
+            <div class="opr-banner" style="padding:10px 14px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #facc15;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg viewBox="0 0 200 200" style="width:36px;height:36px;">
+                    <circle cx="100" cy="100" r="94" fill="#facc15" stroke="#111827" stroke-width="5"/>
+                    <circle cx="100" cy="100" r="66" fill="#ffffff" stroke="#111827" stroke-width="4"/>
+                    <path d="M56,52 L144,52 L144,104 C144,132 100,150 100,150 C100,150 56,132 56,104 Z" fill="#1d4ed8"/>
+                    <circle cx="100" cy="104" r="16" fill="none" stroke="#facc15" stroke-width="6"/>
+                  </svg>
+                </div>
+                <div>
+                  <div style="font-size:11pt;font-weight:900;letter-spacing:0.5px;">SEKOLAH MENENGAH KEBANGSAAN BIDOR</div>
+                  <div style="font-size:8pt;color:#fde047;font-weight:700;">35500 BIDOR, PERAK DARUL RIDZUAN • PENGGERAK PEMBELAJARAN BERMAKNA</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="background:#facc15;color:#0f172a;font-weight:900;font-size:11pt;padding:4px 12px;border-radius:6px;">ONE PAGE REPORT</div>
+                <div style="font-size:7.5pt;color:#e0f2fe;font-weight:700;margin-top:2px;">SESI AKADEMIK ${esc(opr.year || state.activeYear)}</div>
+              </div>
+            </div>
+
+            <!-- Jadual Utama OPR -->
+            <table class="opr-tbl">
+              <tr>
+                <th style="width:24%;text-align:left;">UNIT</th>
+                <td colspan="2" style="font-weight:800;font-size:9.5pt;">${esc(opr.unit)}</td>
+              </tr>
+              <tr>
+                <th style="text-align:left;">PROGRAM / AKTIVITI</th>
+                <td colspan="2">
+                  <div style="font-weight:900;font-size:9.5pt;color:#1e3a8a;margin-bottom:3px;">${esc(opr.tajuk)}</div>
+                  <div>${nl2brEsc(opr.huraian)}</div>
+                </td>
+              </tr>
+              <tr>
+                <th style="text-align:left;">SASARAN</th>
+                <td colspan="2">${nl2brEsc(opr.sasaran)}</td>
+              </tr>
+              <tr>
+                <th style="text-align:left;">TARIKH &amp; TEMPAT</th>
+                <td style="width:38%;"><strong>TARIKH / MASA:</strong><br>${esc(opr.tarikhMasa)}</td>
+                <td style="width:38%;"><strong>TEMPAT:</strong><br>${esc(opr.tempat)}</td>
+              </tr>
+              <tr>
+                <th style="text-align:left;">OBJEKTIF PROGRAM</th>
+                <td colspan="2">${nl2brEsc(opr.objektif)}</td>
+              </tr>
+              <tr>
+                <th style="text-align:left;">REFLEKSI</th>
+                <td colspan="2">${nl2brEsc(opr.refleksi)}</td>
+              </tr>
+              <tr>
+                <th style="text-align:left;">CADANGAN PENAMBAHBAIKAN</th>
+                <td colspan="2">${nl2brEsc(opr.cadangan)}</td>
+              </tr>
+              <tr>
+                <th colspan="3" style="text-align:center;letter-spacing:1px;">FOTO PROGRAM / AKTIVITI</th>
+              </tr>
+              <tr>
+                ${fotoCells}
+              </tr>
+            </table>
+
+            <!-- Tandatangan Penyedia -->
+            <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+              <div style="width:290px;font-size:8.5pt;line-height:1.35;">
+                <div>Disediakan oleh,</div>
+                <div style="height:26px;border-bottom:1px dotted #475569;margin-bottom:4px;"></div>
+                <div style="font-weight:900;">${GURU}</div>
+                <div style="font-weight:700;">KETUA PANITIA SAINS, SMK BIDOR</div>
+                <div style="font-weight:700;margin-top:2px;">Tarikh: ${esc(opr.tarikhSedia)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById("print-area").innerHTML = html;
+        window.print();
+      }
+
+      // ==================== PENGURUSAN MURID ====================
+      function renderMuridTable() {
+        const kelas = document.getElementById("murid-kelas-sel").value;
+        const students = getClasses()[kelas] || [];
+        const tbody = document.getElementById("murid-tbody");
+        if (students.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-500 font-bold">Tiada murid dalam kelas ${esc(kelas)}.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = students.map((s, idx) => `
+          <tr class="hover:bg-indigo-50/40">
+            <td class="p-3 text-center font-bold">${idx + 1}</td>
+            <td class="p-3 font-extrabold text-indigo-950">${esc(s.nama)}</td>
+            <td class="p-3 font-mono text-xs">${esc(s.ic)}</td>
+            <td class="p-3 text-right">
+              <button type="button" data-idx="${idx}" class="murid-del bg-rose-100 text-rose-700 px-2.5 py-1 rounded-lg text-xs font-extrabold">Padam</button>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      // ==================== CETAKAN A4 UMUM ====================
+      function printReport(title, subtitle, tableHtml) {
+        const area = document.getElementById("print-area");
+        area.innerHTML = `
+          <div style="border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:13pt;font-weight:900;">SEKOLAH MENENGAH KEBANGSAAN BIDOR</div>
+              <div style="font-size:10pt;font-weight:700;">${esc(title)}</div>
+              <div style="font-size:8.5pt;color:#334155;">${esc(subtitle)}</div>
+            </div>
+            <div style="text-align:right;font-size:8.5pt;">
+              <div><strong>Guru:</strong> ${GURU}</div>
+              <div><strong>Sesi:</strong> ${state.activeYear}</div>
+            </div>
+          </div>
+          ${tableHtml}
+          <div style="margin-top:24px;font-size:8.5pt;display:flex;justify-content:space-between;">
+            <div>Disediakan oleh: <strong>${GURU}</strong></div>
+            <div>Tarikh Cetakan: ${new Date().toLocaleDateString("ms-MY")}</div>
+          </div>
+        `;
+        window.print();
+      }
+
+      // ==================== EVENT BINDINGS ====================
+      function switchNav(target) {
+        document.querySelectorAll(".mod-section").forEach(sec => sec.classList.add("hidden"));
+        const activeSec = document.getElementById("view-" + target);
+        if (activeSec) activeSec.classList.remove("hidden");
+
+        const labels = {
+          dashboard: "Dashboard Utama",
+          kehadiran: "Rekod Kehadiran Harian",
+          reward: "Reward Board (Galactic Science Lab)",
+          pbd: "Rekod Pentaksiran Bilik Darjah (PBD)",
+          exam: "Rekod Peperiksaan & Analisis",
+          latihan: "Semakan Buku Latihan",
+          pdpc: "Bahan PdPc & Sumber Digital",
+          panitia: "Pengurusan Panitia Sains",
+          murid: "Pengurusan Murid & Kelas"
+        };
+        document.getElementById("topbar-title").textContent = labels[target] || "Portal e-Sains";
+
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+          const isMatch = btn.dataset.nav === target;
+          btn.className = isMatch
+            ? "nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 shadow-md"
+            : "nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/10";
+        });
+
+        document.getElementById("sidebar").classList.add("-translate-x-full");
+        document.getElementById("mobile-overlay").classList.add("hidden");
+      }
+
+      function bindEvents() {
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+          btn.addEventListener("click", () => switchNav(btn.dataset.nav));
+        });
+        document.querySelectorAll("[data-jump]").forEach(el => {
+          el.addEventListener("click", () => switchNav(el.dataset.jump));
+        });
+
+        document.getElementById("btn-open-menu").addEventListener("click", () => {
+          document.getElementById("sidebar").classList.remove("-translate-x-full");
+          document.getElementById("mobile-overlay").classList.remove("hidden");
+        });
+        document.getElementById("mobile-overlay").addEventListener("click", () => {
+          document.getElementById("sidebar").classList.add("-translate-x-full");
+          document.getElementById("mobile-overlay").classList.add("hidden");
+        });
+
+        document.getElementById("btn-pull-cloud").addEventListener("click", () => pullFromCloud(true));
+        document.getElementById("btn-push-cloud").addEventListener("click", () => {
+          pushToCloud(false);
+          showToast("Semua data sedang dihantar ke Google Sheet!");
+        });
+
+        document.getElementById("sel-year").addEventListener("change", e => {
+          state.activeYear = e.target.value;
+          ensureRewards();
+          saveState();
+          refreshAll();
+        });
+
+        document.getElementById("btn-promote").addEventListener("click", () => {
+          const curYr = Number(state.activeYear);
+          const nextYr = String(curYr + 1);
+          if (!state.years.includes(nextYr)) state.years.push(nextYr);
+          if (!state.classesByYear[nextYr]) state.classesByYear[nextYr] = {};
+          const curClasses = getClasses();
+          Object.keys(curClasses).forEach(cName => {
+            if (cName.startsWith("4 ")) {
+              const targetName = "5 " + cName.slice(2);
+              state.classesByYear[nextYr][targetName] = JSON.parse(JSON.stringify(curClasses[cName]));
+            }
+          });
+          state.activeYear = nextYr;
+          ensureRewards();
+          saveState();
+          refreshAll();
+          showToast(`Murid Tingkatan 4 berjaya dinaikkan ke Tingkatan 5 bagi sesi ${nextYr}!`);
+        });
+
+        document.getElementById("btn-export-json").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `sandaran_esains_smkbidor_${state.activeYear}.json`;
+          a.click();
+        });
+        document.getElementById("btn-import-json").addEventListener("click", () => {
+          document.getElementById("inp-import-json").click();
+        });
+        document.getElementById("inp-import-json").addEventListener("change", e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (parsed && typeof parsed === "object") {
+                state = Object.assign({}, state, parsed);
+                ensureRewards();
+                saveState();
+                refreshAll();
+                showToast("Data sandaran JSON berjaya dimuat naik!");
+              }
+            } catch (err) {}
+          };
+          reader.readAsText(file);
+        });
+
+        // Kehadiran
+        document.getElementById("att-kelas").addEventListener("change", renderAttendanceTable);
+        document.getElementById("att-mula").addEventListener("change", updateMasaTamat);
+        document.getElementById("att-tbody").addEventListener("click", e => {
+          const btn = e.target.closest(".att-st-btn");
+          if (!btn) return;
+          const ic = btn.dataset.ic;
+          attDraft[ic].status = btn.dataset.st;
+          renderAttendanceTable();
+        });
+        document.getElementById("att-tbody").addEventListener("input", e => {
+          if (e.target.classList.contains("att-note-inp")) {
+            attDraft[e.target.dataset.ic].note = e.target.value;
+          }
+        });
+        document.getElementById("att-all-hadir").addEventListener("click", () => {
+          const kelas = document.getElementById("att-kelas").value;
+          (getClasses()[kelas] || []).forEach(s => { attDraft[s.ic] = { status: "Hadir", note: "" }; });
+          renderAttendanceTable();
+        });
+        document.getElementById("att-save").addEventListener("click", () => {
+          const kelas = document.getElementById("att-kelas").value;
+          const tarikh = document.getElementById("att-tarikh").value || todayISO();
+          const masa = document.getElementById("att-mula").value + " - " + document.getElementById("att-tamat").value;
+          const students = getClasses()[kelas] || [];
+          const records = {};
+          students.forEach(s => { records[s.ic] = Object.assign({}, attDraft[s.ic] || { status: "Hadir", note: "" }); });
+          state.attendance.unshift({ year: state.activeYear, kelas, tarikh, masa, records });
+          saveState();
+          renderAttendanceHistory();
+          showToast("Rekod kehadiran berjaya disimpan & disegerak ke Cloud!");
+        });
+        document.getElementById("att-hist-tbody").addEventListener("click", e => {
+          const btn = e.target.closest(".att-del");
+          if (!btn) return;
+          const yrList = state.attendance.filter(a => a.year === state.activeYear);
+          const target = yrList[Number(btn.dataset.idx)];
+          state.attendance = state.attendance.filter(a => a !== target);
+          saveState();
+          renderAttendanceHistory();
+        });
+        document.getElementById("att-print").addEventListener("click", () => {
+          const kelas = document.getElementById("att-kelas").value;
+          const tarikh = document.getElementById("att-tarikh").value || todayISO();
+          const students = getClasses()[kelas] || [];
+          const rows = students.map((s, i) => {
+            const d = attDraft[s.ic] || { status: "Hadir", note: "" };
+            return `<tr><td style="text-align:center;">${i + 1}</td><td>${esc(s.nama)}</td><td>${esc(s.ic)}</td><td>${esc(d.status)}</td><td>${esc(d.note)}</td></tr>`;
+          }).join("");
+          printReport(`REKOD KEHADIRAN HARIAN SAINS — ${kelas}`, `Tarikh: ${tarikh}`, `<table class="ptbl"><thead><tr><th>Bil</th><th>Nama Murid</th><th>No. IC</th><th>Status</th><th>Catatan</th></tr></thead><tbody>${rows}</tbody></table>`);
+        });
+
+        // Reward Board
+        document.querySelectorAll(".gtab-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".gview").forEach(v => v.classList.add("hidden"));
+            document.getElementById("gview-" + btn.dataset.gtab).classList.remove("hidden");
+            document.querySelectorAll(".gtab-btn").forEach(b => {
+              b.className = b === btn
+                ? "gtab-btn bg-amber-400 text-slate-950 border-2 border-white px-4 py-2 rounded-xl text-xs font-black"
+                : "gtab-btn bg-slate-900/90 text-cyan-200 border-2 border-cyan-400 px-4 py-2 rounded-xl text-xs font-black";
+            });
+          });
+        });
+        document.getElementById("rew-kelas").addEventListener("change", renderRewardBoard);
+        document.getElementById("rew-ind-grid").addEventListener("click", e => {
+          const btn = e.target.closest(".rew-pt-btn");
+          if (!btn) return;
+          const kelas = document.getElementById("rew-kelas").value;
+          const rew = state.rewards[state.activeYear][kelas];
+          rew.points[btn.dataset.ic] = Math.max(0, (rew.points[btn.dataset.ic] || 0) + Number(btn.dataset.delta));
+          saveState();
+          renderRewardBoard();
+        });
+        document.getElementById("rew-ind-grid").addEventListener("change", e => {
+          if (!e.target.classList.contains("rew-sq-sel")) return;
+          const kelas = document.getElementById("rew-kelas").value;
+          state.rewards[state.activeYear][kelas].squads[e.target.dataset.ic] = e.target.value;
+          saveState();
+          renderRewardBoard();
+        });
+        document.getElementById("rew-squad-grid").addEventListener("click", e => {
+          const btn = e.target.closest(".rew-sq-bonus");
+          if (!btn) return;
+          const kelas = document.getElementById("rew-kelas").value;
+          const rew = state.rewards[state.activeYear][kelas];
+          rew.squadBonus[btn.dataset.sq] = Math.max(0, (rew.squadBonus[btn.dataset.sq] || 0) + Number(btn.dataset.delta));
+          saveState();
+          renderRewardBoard();
+        });
+        document.getElementById("rew-auto-squad").addEventListener("click", () => {
+          const kelas = document.getElementById("rew-kelas").value;
+          const students = getClasses()[kelas] || [];
+          const rew = state.rewards[state.activeYear][kelas];
+          students.forEach((s, i) => { rew.squads[s.ic] = SQUADS[i % SQUADS.length]; });
+          saveState();
+          renderRewardBoard();
+        });
+        document.getElementById("rew-reset").addEventListener("click", () => {
+          const kelas = document.getElementById("rew-kelas").value;
+          state.rewards[state.activeYear][kelas] = { points: {}, squads: {}, squadBonus: { Apollo: 0, Orion: 0, Nebula: 0, Nova: 0 } };
+          ensureRewards();
+          saveState();
+          renderRewardBoard();
+        });
+
+        // Pengimbas Kuantum
+        document.getElementById("btn-scan").addEventListener("click", () => {
+          const kelas = document.getElementById("rew-kelas").value;
+          const students = getClasses()[kelas] || [];
+          if (students.length === 0) return;
+          let count = 0;
+          const iv = setInterval(() => {
+            const pick = students[Math.floor(Math.random() * students.length)];
+            document.getElementById("scan-name").textContent = pick.nama;
+            scannedIc = pick.ic;
+            count++;
+            if (count > 12) {
+              clearInterval(iv);
+              document.getElementById("btn-scan-award").disabled = false;
+            }
+          }, 70);
+        });
+        document.getElementById("btn-scan-award").addEventListener("click", () => {
+          if (!scannedIc) return;
+          const kelas = document.getElementById("rew-kelas").value;
+          const rew = state.rewards[state.activeYear][kelas];
+          rew.points[scannedIc] = (rew.points[scannedIc] || 0) + 3;
+          saveState();
+          renderRewardBoard();
+          document.getElementById("btn-scan-award").disabled = true;
+        });
+
+        // Launch Timer
+        function updateTimerDisplay() {
+          const m = Math.floor(timerLeft / 60);
+          const s = timerLeft % 60;
+          document.getElementById("timer-display").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        }
+        document.querySelectorAll(".t-preset").forEach(btn => {
+          btn.addEventListener("click", () => {
+            clearInterval(timerIv);
+            timerTotal = Number(btn.dataset.min) * 60;
+            timerLeft = timerTotal;
+            document.getElementById("timer-status").textContent = "Ready for Launch";
+            updateTimerDisplay();
+          });
+        });
+        document.getElementById("t-set-custom").addEventListener("click", () => {
+          clearInterval(timerIv);
+          const mins = Math.max(1, Number(document.getElementById("t-custom").value) || 2);
+          timerTotal = mins * 60;
+          timerLeft = timerTotal;
+          document.getElementById("timer-status").textContent = "Ready for Launch";
+          updateTimerDisplay();
+        });
+        document.getElementById("t-start").addEventListener("click", () => {
+          clearInterval(timerIv);
+          document.getElementById("timer-status").textContent = "Mission in Progress...";
+          timerIv = setInterval(() => {
+            if (timerLeft > 0) {
+              timerLeft--;
+              updateTimerDisplay();
+            } else {
+              clearInterval(timerIv);
+              document.getElementById("timer-status").textContent = "Mission Complete!";
+            }
+          }, 1000);
+        });
+        document.getElementById("t-pause").addEventListener("click", () => {
+          clearInterval(timerIv);
+          document.getElementById("timer-status").textContent = "Mission Paused";
+        });
+        document.getElementById("t-reset").addEventListener("click", () => {
+          clearInterval(timerIv);
+          timerLeft = timerTotal;
+          document.getElementById("timer-status").textContent = "Ready for Launch";
+          updateTimerDisplay();
+        });
+
+        // Rekod PBD
+        document.getElementById("pbd-subjek").addEventListener("change", renderPbdSkAndSp);
+        document.getElementById("pbd-sk").addEventListener("change", renderPbdSkAndSp);
+        document.getElementById("pbd-kelas").addEventListener("change", renderPbdTable);
+        document.getElementById("pbd-tbody").addEventListener("click", e => {
+          const btn = e.target.closest(".pbd-tp-btn");
+          if (!btn) return;
+          pbdDraft[btn.dataset.ic] = btn.dataset.tp;
+          renderPbdTable();
+        });
+        document.querySelectorAll(".pbd-bulk-tp").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const kelas = document.getElementById("pbd-kelas").value;
+            if (!kelas) return;
+            (getClasses()[kelas] || []).forEach(s => { pbdDraft[s.ic] = btn.dataset.tp; });
+            renderPbdTable();
+          });
+        });
+        document.getElementById("pbd-save").addEventListener("click", () => {
+          const kelas = document.getElementById("pbd-kelas").value;
+          if (!kelas) { showToast("Sila pilih kelas terlebih dahulu."); return; }
+          const subjek = document.getElementById("pbd-subjek").value;
+          const skIdx = Number(document.getElementById("pbd-sk").value) || 0;
+          const skObj = (DSKP_DATA[subjek] || [])[skIdx];
+          const skText = skObj ? skObj.sk : "";
+          const sps = Array.from(document.querySelectorAll(".pbd-sp-chk:checked")).map(c => c.value);
+          const kemahiran = document.getElementById("pbd-kemahiran").value;
+          const tarikh = document.getElementById("pbd-tarikh").value || todayISO();
+          const scores = {};
+          (getClasses()[kelas] || []).forEach(s => { scores[s.nama] = pbdDraft[s.ic] || "TP 4"; });
+          state.pbd.unshift({ year: state.activeYear, tarikh, subjek, sk: skText, sps, kemahiran, kelas, scores });
+          saveState();
+          renderPbdHistory();
+          showToast("Rekod PBD berjaya disimpan & dihantar ke Google Sheet!");
+        });
+        document.getElementById("pbd-hist-tbody").addEventListener("click", e => {
+          const btn = e.target.closest(".pbd-del");
+          if (!btn) return;
+          const yrList = state.pbd.filter(p => p.year === state.activeYear);
+          const target = yrList[Number(btn.dataset.idx)];
+          state.pbd = state.pbd.filter(p => p !== target);
+          saveState();
+          renderPbdHistory();
+        });
+        document.getElementById("pbd-print").addEventListener("click", () => {
+          const kelas = document.getElementById("pbd-kelas").value || "-";
+          const subjek = document.getElementById("pbd-subjek").value;
+          const skIdx = Number(document.getElementById("pbd-sk").value) || 0;
+          const skObj = (DSKP_DATA[subjek] || [])[skIdx];
+          const kemahiran = document.getElementById("pbd-kemahiran").value;
+          const students = getClasses()[kelas] || [];
+          const rows = students.map((s, i) => `<tr><td style="text-align:center;">${i + 1}</td><td>${esc(s.nama)}</td><td style="text-align:center;font-weight:bold;">${esc(pbdDraft[s.ic] || "TP 4")}</td></tr>`).join("");
+          printReport(`PELAPORAN PENTAKSIRAN BILIK DARJAH (PBD) — ${subjek}`, `Kelas: ${kelas} | SK: ${skObj ? skObj.sk : "-"} | Kemahiran: ${kemahiran}`, `<table class="ptbl"><thead><tr><th>Bil</th><th>Nama Penuh Murid</th><th>Tahap Penguasaan</th></tr></thead><tbody>${rows}</tbody></table>`);
+        });
+
+        // Peperiksaan
+        document.getElementById("exam-kelas").addEventListener("change", renderExamTable);
+        document.getElementById("exam-tbody").addEventListener("input", e => {
+          const ic = e.target.dataset.ic;
+          if (!ic) return;
+          if (!examDraft[ic]) examDraft[ic] = { asal: "", bonus: "" };
+          if (e.target.classList.contains("ex-asal")) examDraft[ic].asal = e.target.value;
+          if (e.target.classList.contains("ex-bonus")) examDraft[ic].bonus = e.target.value;
+          const asalNum = parseFloat(examDraft[ic].asal);
+          const bonusNum = parseFloat(examDraft[ic].bonus) || 0;
+          const hasMark = !isNaN(asalNum);
+          const tot = hasMark ? Math.min(100, asalNum + bonusNum) : "-";
+          const grd = hasMark ? calcGrade(tot) : "-";
+          document.getElementById("ex-tot-" + ic).textContent = tot;
+          document.getElementById("ex-grd-" + ic).textContent = grd;
+        });
+        document.getElementById("btn-toggle-bonus").addEventListener("click", () => {
+          bonusHidden = !bonusHidden;
+          document.getElementById("exam-table-wrap").classList.toggle("hide-bonus", bonusHidden);
+          document.getElementById("btn-toggle-bonus").textContent = bonusHidden ? "👁️ Paparkan Markah Bonus" : "👁️ Sembunyikan Markah Bonus";
+        });
+        document.getElementById("exam-save").addEventListener("click", () => {
+          const kelas = document.getElementById("exam-kelas").value;
+          const jenis = document.getElementById("exam-jenis").value;
+          const tarikh = document.getElementById("exam-tarikh").value || todayISO();
+          state.exams.unshift({ year: state.activeYear, kelas, jenis, tarikh, marks: JSON.parse(JSON.stringify(examDraft)) });
+          saveState();
+          showToast("Rekod markah peperiksaan disimpan!");
+        });
+        document.getElementById("exam-print").addEventListener("click", () => {
+          const kelas = document.getElementById("exam-kelas").value;
+          const jenis = document.getElementById("exam-jenis").value;
+          const students = getClasses()[kelas] || [];
+          const rows = students.map((s, i) => {
+            const d = examDraft[s.ic] || { asal: "", bonus: "" };
+            const asalNum = parseFloat(d.asal);
+            const bonusNum = parseFloat(d.bonus) || 0;
+            const hasMark = !isNaN(asalNum);
+            const tot = hasMark ? Math.min(100, asalNum + bonusNum) : "-";
+            const grd = hasMark ? calcGrade(tot) : "-";
+            return `<tr><td style="text-align:center;">${i + 1}</td><td>${esc(s.nama)}</td><td style="text-align:center;">${hasMark ? asalNum : "-"}</td>${bonusHidden ? "" : `<td style="text-align:center;">${bonusNum}</td>`}<td style="text-align:center;font-weight:bold;">${tot}</td><td style="text-align:center;font-weight:bold;">${grd}</td></tr>`;
+          }).join("");
+          printReport(`KEPUTUSAN ${jenis.toUpperCase()} — ${kelas}`, `Mata Pelajaran: Sains`, `<table class="ptbl"><thead><tr><th>Bil</th><th>Nama Murid</th><th>Markah Asal</th>${bonusHidden ? "" : "<th>Bonus</th>"}<th>Jumlah</th><th>Gred</th></tr></thead><tbody>${rows}</tbody></table>`);
+        });
+
+        // Semakan Latihan
+        document.getElementById("lat-kelas").addEventListener("change", renderLatihanTable);
+        document.getElementById("lat-tbody").addEventListener("change", e => {
+          if (e.target.classList.contains("lat-st-sel")) latDraft[e.target.dataset.ic].status = e.target.value;
+        });
+        document.getElementById("lat-tbody").addEventListener("input", e => {
+          if (e.target.classList.contains("lat-note-inp")) latDraft[e.target.dataset.ic].note = e.target.value;
+        });
+        document.getElementById("lat-all-hantar").addEventListener("click", () => {
+          const kelas = document.getElementById("lat-kelas").value;
+          (getClasses()[kelas] || []).forEach(s => { latDraft[s.ic] = { status: "Hantar & Lengkap", note: "" }; });
+          renderLatihanTable();
+        });
+        document.getElementById("lat-save").addEventListener("click", () => {
+          const kelas = document.getElementById("lat-kelas").value;
+          const tajuk = document.getElementById("lat-tajuk").value;
+          const tarikh = document.getElementById("lat-tarikh").value || todayISO();
+          state.latihan.unshift({ year: state.activeYear, kelas, tajuk, tarikh, records: JSON.parse(JSON.stringify(latDraft)) });
+          saveState();
+          showToast("Rekod semakan latihan disimpan!");
+        });
+        document.getElementById("lat-print").addEventListener("click", () => {
+          const kelas = document.getElementById("lat-kelas").value;
+          const tajuk = document.getElementById("lat-tajuk").value;
+          const students = getClasses()[kelas] || [];
+          const rows = students.map((s, i) => {
+            const d = latDraft[s.ic] || { status: "Hantar & Lengkap", note: "" };
+            return `<tr><td style="text-align:center;">${i + 1}</td><td>${esc(s.nama)}</td><td>${esc(d.status)}</td><td>${esc(d.note)}</td></tr>`;
+          }).join("");
+          printReport(`SEMAKAN BUKU LATIHAN — ${kelas}`, `Tajuk: ${tajuk}`, `<table class="ptbl"><thead><tr><th>Bil</th><th>Nama Murid</th><th>Status</th><th>Catatan</th></tr></thead><tbody>${rows}</tbody></table>`);
+        });
+
+        // Bahan PdPc
+        document.getElementById("pdpc-filter").addEventListener("change", renderPdpcGrid);
+        document.getElementById("pdpc-add").addEventListener("click", () => {
+          const tajuk = document.getElementById("pdpc-tajuk").value.trim();
+          if (!tajuk) return;
+          const ting = document.getElementById("pdpc-ting").value;
+          const jenis = document.getElementById("pdpc-jenis").value;
+          const url = document.getElementById("pdpc-url").value.trim();
+          const fileInput = document.getElementById("pdpc-file");
+          const file = fileInput.files[0];
+
+          const commitItem = (fileName, fileData) => {
+            state.pdpc.unshift({ tajuk, ting, jenis, url, fileName, fileData, tarikh: todayISO() });
+            saveState();
+            renderPdpcGrid();
+            document.getElementById("pdpc-tajuk").value = "";
+            document.getElementById("pdpc-url").value = "";
+            fileInput.value = "";
+            showToast("Bahan PdPc berjaya dimuat naik!");
+          };
+
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = ev => commitItem(file.name, ev.target.result);
+            reader.readAsDataURL(file);
+          } else {
+            commitItem("", "");
+          }
+        });
+        document.getElementById("pdpc-grid").addEventListener("click", e => {
+          const btn = e.target.closest(".pdpc-del");
+          if (!btn) return;
+          state.pdpc.splice(Number(btn.dataset.idx), 1);
+          saveState();
+          renderPdpcGrid();
+        });
+
+        // Pengurusan Panitia Tabs
+        document.querySelectorAll(".ptab-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".pview").forEach(v => v.classList.add("hidden"));
+            document.getElementById("pview-" + btn.dataset.ptab).classList.remove("hidden");
+            document.querySelectorAll(".ptab-btn").forEach(b => {
+              b.className = b === btn
+                ? "ptab-btn bg-indigo-950 text-amber-300 px-3.5 py-2 rounded-xl text-xs font-black shadow"
+                : "ptab-btn bg-white text-indigo-950 border border-indigo-200 px-3.5 py-2 rounded-xl text-xs font-black";
+            });
+          });
+        });
+
+        // 8.1 Fail Induk
+        document.getElementById("pan-doc-add").addEventListener("click", () => {
+          const tajuk = document.getElementById("pan-doc-tajuk").value.trim();
+          if (!tajuk) return;
+          const kat = document.getElementById("pan-doc-kat").value;
+          const fileInp = document.getElementById("pan-doc-file");
+          const file = fileInp.files[0];
+          const done = (fName, fData) => {
+            state.panitiaDocs.unshift({ year: state.activeYear, tajuk, kat, fileName: fName, fileData: fData, tarikh: todayISO() });
+            saveState();
+            renderPanitiaAll();
+            document.getElementById("pan-doc-tajuk").value = "";
+            fileInp.value = "";
+          };
+          if (file) {
+            const r = new FileReader();
+            r.onload = ev => done(file.name, ev.target.result);
+            r.readAsDataURL(file);
+          } else {
+            done("", "");
+          }
+        });
+        document.getElementById("pan-doc-list").addEventListener("click", e => {
+          const btn = e.target.closest(".pan-doc-del");
+          if (!btn) return;
+          const yrList = state.panitiaDocs.filter(d => d.year === state.activeYear);
+          const target = yrList[Number(btn.dataset.idx)];
+          state.panitiaDocs = state.panitiaDocs.filter(d => d !== target);
+          saveState();
+          renderPanitiaAll();
+        });
+
+        // 8.2 Headcount
+        document.getElementById("hc-add").addEventListener("click", () => {
+          const ting = document.getElementById("hc-ting").value;
+          const tov = document.getElementById("hc-tov").value || "-";
+          const otr1 = document.getElementById("hc-otr1").value || "-";
+          const otr2 = document.getElementById("hc-otr2").value || "-";
+          const etr = document.getElementById("hc-etr").value || "-";
+          state.panitiaHc.push({ year: state.activeYear, ting, tov, otr1, otr2, etr });
+          saveState();
+          renderPanitiaAll();
+        });
+        document.getElementById("hc-tbody").addEventListener("click", e => {
+          const btn = e.target.closest(".hc-del");
+          if (!btn) return;
+          const yrList = state.panitiaHc.filter(h => h.year === state.activeYear);
+          const target = yrList[Number(btn.dataset.idx)];
+          state.panitiaHc = state.panitiaHc.filter(h => h !== target);
+          saveState();
+          renderPanitiaAll();
+        });
+        document.getElementById("btn-hc-import").addEventListener("click", () => document.getElementById("hc-import-file").click());
+        document.getElementById("hc-import-file").addEventListener("change", e => {
+          const file = e.target.files[0];
+          if (!file || typeof XLSX === "undefined") return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const wb = XLSX.read(ev.target.result, { type: "array" });
+            const sheet = wb.Sheets[wb.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(sheet);
+            rows.forEach(r => {
+              state.panitiaHc.push({
+                year: state.activeYear,
+                ting: r.Tingkatan || r.Kelas || file.name,
+                tov: r.TOV || "-",
+                otr1: r.OTR1 || "-",
+                otr2: r.OTR2 || "-",
+                etr: r.ETR || "-"
+              });
+            });
+            saveState();
+            renderPanitiaAll();
+          };
+          reader.readAsArrayBuffer(file);
+        });
+        document.getElementById("btn-hc-print").addEventListener("click", () => {
+          const hcs = state.panitiaHc.filter(h => h.year === state.activeYear);
+          const rows = hcs.map(h => `<tr><td>${esc(h.ting)}</td><td>${esc(h.tov)}</td><td>${esc(h.otr1)}</td><td>${esc(h.otr2)}</td><td>${esc(h.etr)}</td></tr>`).join("");
+          printReport("REKOD HEADCOUNT PANITIA SAINS", `Sesi ${state.activeYear}`, `<table class="ptbl"><thead><tr><th>Tingkatan</th><th>TOV</th><th>OTR1</th><th>OTR2</th><th>ETR</th></tr></thead><tbody>${rows}</tbody></table>`);
+        });
+
+        // 8.3 Dialog Prestasi
+        document.getElementById("dp-add").addEventListener("click", () => {
+          const tajuk = document.getElementById("dp-tajuk").value.trim();
+          if (!tajuk) return;
+          state.panitiaDp.unshift({
+            year: state.activeYear,
+            tajuk,
+            isu: document.getElementById("dp-isu").value,
+            punca: document.getElementById("dp-punca").value,
+            intervensi: document.getElementById("dp-intervensi").value
+          });
+          saveState();
+          renderPanitiaAll();
+        });
+        document.getElementById("dp-list").addEventListener("click", e => {
+          const btn = e.target.closest(".dp-del");
+          if (!btn) return;
+          const yrList = state.panitiaDp.filter(d => d.year === state.activeYear);
+          const target = yrList[Number(btn.dataset.idx)];
+          state.panitiaDp = state.panitiaDp.filter(d => d !== target);
+          saveState();
+          renderPanitiaAll();
+        });
+        document.getElementById("dp-print").addEventListener("click", () => {
+          const dps = state.panitiaDp.filter(d => d.year === state.activeYear);
+          const rows = dps.map(d => `<tr><td>${esc(d.tajuk)}</td><td>${esc(d.isu)}</td><td>${esc(d.punca)}</td><td>${esc(d.intervensi)}</td></tr>`).join("");
+          printReport("LAPORAN DIALOG PRESTASI PANITIA SAINS", `Sesi ${state.activeYear}`, `<table class="ptbl"><thead><tr><th>Siri</th><th>Isu</th><th>Punca</th><th>Intervensi</th></tr></thead><tbody>${rows}</tbody></table>`);
+        });
+
+        // 8.4 Takwim
+        document.getElementById("tak-add").addEventListener("click", () => {
+          const aktiviti = document.getElementById("tak-akt").value.trim();
+          if (!aktiviti) return;
+          state.panitiaTakwim.push({
+            year: state.activeYear,
+            tarikh: document.getElementById("tak-tarikh").value || todayISO(),
+            aktiviti,
+            penyelaras: document.getElementById("tak-pic").value || "Intan Mastura",
+            status: "Dirancang"
+          });
+          saveState();
+          renderPanitiaAll();
+        });
+        document.getElementById("tak-tbody").addEventListener("click", e => {
+          const yrList = state.panitiaTakwim.filter(t => t.year === state.activeYear);
+          const tog = e.target.closest(".tak-toggle");
+          if (tog) {
+            const target = yrList[Number(tog.dataset.idx)];
+            target.status = target.status === "Selesai" ? "Dirancang" : "Selesai";
+            saveState();
+            renderPanitiaAll();
+          }
+          const del = e.target.closest(".tak-del");
+          if (del) {
+            const target = yrList[Number(del.dataset.idx)];
+            state.panitiaTakwim = state.panitiaTakwim.filter(t => t !== target);
+            saveState();
+            renderPanitiaAll();
+          }
+        });
+
+        // 8.5 Minit Mesyuarat
+        document.getElementById("min-add").addEventListener("click", () => {
+          const bil = document.getElementById("min-bil").value;
+          const tarikh = document.getElementById("min-tarikh").value || todayISO();
+          const agenda = document.getElementById("min-agenda").value.trim();
+          const fileInp = document.getElementById("min-file");
+          const file = fileInp.files[0];
+          const done = (fName, fData) => {
+            state.panitiaMinit.unshift({ year: state.activeYear, bil, tarikh, agenda, fileName: fName, fileData: fData });
+            saveState();
+            renderPanitiaAll();
+            document.getElementById("min-agenda").value = "";
+            fileInp.value = "";
+          };
+          if (file) {
+            const r = new FileReader();
+            r.onload = ev => done(file.name, ev.target.result);
+            r.readAsDataURL(file);
+          } else {
+            done("", "");
+          }
+        });
+        document.getElementById("min-list").addEventListener("click", e => {
+          const btn = e.target.closest(".min-del");
+          if (!btn) return;
+          const yrList = state.panitiaMinit.filter(m => m.year === state.activeYear);
+          const target = yrList[Number(btn.dataset.idx)];
+          state.panitiaMinit = state.panitiaMinit.filter(m => m !== target);
+          saveState();
+          renderPanitiaAll();
+        });
+
+        // 8.6 Kewangan
+        document.getElementById("kew-add").addEventListener("click", () => {
+          const butiran = document.getElementById("kew-butiran").value.trim();
+          const amaun = document.getElementById("kew-amaun").value;
+          if (!butiran || !amaun) return;
+          state.panitiaKewangan.unshift({
+            year: state.activeYear,
+            tarikh: document.getElementById("kew-tarikh").value || todayISO(),
+            jenis: document.getElementById("kew-jenis").value,
+            butiran,
+            amaun
+          });
+          saveState();
+          renderPanitiaAll();
+        });
+        document.getElementById("kew-tbody").addEventListener("click", e => {
+          const btn = e.target.closest(".kew-del");
+          if (!btn) return;
+          const yrList = state.panitiaKewangan.filter(k => k.year === state.activeYear);
+          const target = yrList[Number(btn.dataset.idx)];
+          state.panitiaKewangan = state.panitiaKewangan.filter(k => k !== target);
+          saveState();
+          renderPanitiaAll();
+        });
+
+        // 8.7 Laporan PLC (OPR Rasmi SMK Bidor + 3 Gambar)
+        [0, 1, 2].forEach(idx => {
+          const inp = document.getElementById("plc-foto-" + idx);
+          if (inp) {
+            inp.addEventListener("change", async e => {
+              const file = e.target.files[0];
+              if (!file) return;
+              const dataUrl = await compressImageFile(file, 650, 0.72);
+              plcPhotosDraft[idx] = dataUrl;
+              renderPlcPhotoPreviews();
+            });
+          }
+        });
+        document.querySelectorAll(".plc-del-foto").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.delFoto);
+            plcPhotosDraft[idx] = "";
+            const inp = document.getElementById("plc-foto-" + idx);
+            if (inp) inp.value = "";
+            renderPlcPhotoPreviews();
+          });
+        });
+
+        document.getElementById("plc-auto-gen").addEventListener("click", () => {
+          const tajuk = document.getElementById("plc-tajuk").value.trim() || "BENGKEL PENATARAN KURIKULUM PERSEKOLAHAN SAINS T1/2027";
+          document.getElementById("plc-unit").value = "PANITIA SAINS SMK BIDOR";
+          document.getElementById("plc-huraian").value = `Taklimat dan perkongsian profesional bagi ${tajuk} yang menerangkan kefahaman sesi pembelajaran, kandungan kurikulum dan matlamat dasar baharu untuk pengajaran dan pembelajaran Sains yang berkesan.`;
+          document.getElementById("plc-sasaran").value = "1. Ketua Panitia (Sains)\n2. Semua Ahli Panitia (Sains)";
+          document.getElementById("plc-objektif").value = `1. KEFAHAMAN - Memahami matlamat dan dasar kandungan pelaksanaan ${tajuk}.\n2. PENYELARASAN - Menyelaras pelaksanaan kurikulum dengan memfokuskan kompetensi dan pembelajaran berpusatkan murid.\n3. ASPIRASI NEGARA - Menyokong aspirasi pendidikan negara untuk melahirkan murid berketerampilan berbahasa dan berfikiran kritis secara holistik.\n4. PENTAKSIRAN - Memberikan panduan kaedah pentaksiran bilik darjah (PBD) yang sesuai dan berkesan.`;
+          document.getElementById("plc-refleksi").value = "Perkongsian ini menjadi asas yang kukuh kepada persediaan panitia untuk merancang PdP yang lebih terarah serta menyokong pembentukan karakter dan kemenjadian murid.";
+          document.getElementById("plc-cadangan").value = "1. Guru perlu sama-sama belajar, menguasai dan menjayakan dasar kurikulum baharu secara terbuka dan kolaboratif.\n2. Guru perlu diberikan pendedahan secara berterusan supaya lebih mahir menjalankan aktiviti di dalam kelas atau di luar kelas.";
+          showToast("Templat penulisan OPR PLC rasmi berjaya dijana!");
+        });
+
+        document.getElementById("plc-save").addEventListener("click", () => {
+          const opr = getCurrentOprData();
+          if (!opr.tajuk) return;
+          state.panitiaPlc.unshift(opr);
+          saveState();
+          renderPanitiaAll();
+          showToast("Laporan OPR PLC (berserta gambar) berjaya disimpan & dihantar ke Cloud!");
+        });
+
+        document.getElementById("plc-print-opr").addEventListener("click", () => {
+          printOprDocument(getCurrentOprData());
+        });
+
+        document.getElementById("plc-list").addEventListener("click", e => {
+          const yrList = state.panitiaPlc.filter(p => p.year === state.activeYear);
+          const loadBtn = e.target.closest(".plc-load");
+          if (loadBtn) {
+            const p = yrList[Number(loadBtn.dataset.idx)];
+            if (!p) return;
+            document.getElementById("plc-unit").value = p.unit || "PANITIA SAINS SMK BIDOR";
+            document.getElementById("plc-tajuk").value = p.tajuk || "";
+            document.getElementById("plc-tarikh-masa").value = p.tarikhMasa || "";
+            document.getElementById("plc-tempat").value = p.tempat || "";
+            document.getElementById("plc-huraian").value = p.huraian || "";
+            document.getElementById("plc-sasaran").value = p.sasaran || "";
+            document.getElementById("plc-objektif").value = p.objektif || "";
+            document.getElementById("plc-refleksi").value = p.refleksi || "";
+            document.getElementById("plc-cadangan").value = p.cadangan || "";
+            document.getElementById("plc-tarikh-sedia").value = p.tarikhSedia || "";
+            plcPhotosDraft = [(p.photos || [])[0] || "", (p.photos || [])[1] || "", (p.photos || [])[2] || ""];
+            renderPlcPhotoPreviews();
+            showToast("Rekod OPR dimuatkan ke dalam borang suntingan.");
+            return;
+          }
+          const prtBtn = e.target.closest(".plc-print-saved");
+          if (prtBtn) {
+            const p = yrList[Number(prtBtn.dataset.idx)];
+            if (p) printOprDocument(p);
+            return;
+          }
+          const delBtn = e.target.closest(".plc-del");
+          if (delBtn) {
+            const target = yrList[Number(delBtn.dataset.idx)];
+            state.panitiaPlc = state.panitiaPlc.filter(p => p !== target);
+            saveState();
+            renderPanitiaAll();
+          }
+        });
+
+        // Pengurusan Murid
+        document.getElementById("murid-kelas-sel").addEventListener("change", renderMuridTable);
+        document.getElementById("btn-add-class").addEventListener("click", () => {
+          const name = document.getElementById("new-class-name").value.trim().toUpperCase();
+          if (!name) return;
+          const classes = getClasses();
+          if (!classes[name]) classes[name] = [];
+          ensureRewards();
+          saveState();
+          refreshAll();
+          document.getElementById("new-class-name").value = "";
+        });
+        document.getElementById("btn-add-murid").addEventListener("click", () => {
+          const kelas = document.getElementById("murid-kelas-sel").value;
+          const nama = document.getElementById("new-murid-name").value.trim().toUpperCase();
+          const ic = document.getElementById("new-murid-ic").value.trim() || String(Date.now());
+          if (!kelas || !nama) return;
+          getClasses()[kelas].push({ nama, ic });
+          ensureRewards();
+          saveState();
+          refreshAll();
+          document.getElementById("new-murid-name").value = "";
+          document.getElementById("new-murid-ic").value = "";
+        });
+        document.getElementById("murid-tbody").addEventListener("click", e => {
+          const btn = e.target.closest(".murid-del");
+          if (!btn) return;
+          const kelas = document.getElementById("murid-kelas-sel").value;
+          getClasses()[kelas].splice(Number(btn.dataset.idx), 1);
+          saveState();
+          refreshAll();
+        });
+        document.getElementById("btn-murid-import").addEventListener("click", () => document.getElementById("murid-import-file").click());
+        document.getElementById("murid-import-file").addEventListener("change", e => {
+          const file = e.target.files[0];
+          if (!file || typeof XLSX === "undefined") return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const wb = XLSX.read(ev.target.result, { type: "array" });
+            const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+            const defKelas = document.getElementById("murid-kelas-sel").value;
+            rows.forEach((r, idx) => {
+              const nama = String(r.Nama || r["NAMA PENUH"] || r.NAMA || "").trim().toUpperCase();
+              const ic = String(r["No IC"] || r.IC || r["NO KP"] || (Date.now() + idx)).trim();
+              const kls = String(r.Kelas || r.KELAS || defKelas).trim().toUpperCase();
+              if (!nama) return;
+              if (!getClasses()[kls]) getClasses()[kls] = [];
+              getClasses()[kls].push({ nama, ic });
+            });
+            ensureRewards();
+            saveState();
+            refreshAll();
+          };
+          reader.readAsArrayBuffer(file);
+        });
+      }
+
+      function refreshAll() {
+        populateYearSelect();
+        populateClassSelects();
+        renderAttendanceTable();
+        renderRewardBoard();
+        renderPbdSkAndSp();
+        renderPbdTable();
+        renderExamTable();
+        renderLatihanTable();
+        renderPdpcGrid();
+        renderPanitiaAll();
+        renderMuridTable();
+        updateDashboard();
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const d = todayISO();
+        ["att-tarikh", "pbd-tarikh", "exam-tarikh", "lat-tarikh", "tak-tarikh", "min-tarikh", "kew-tarikh"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = d;
+        });
+        loadState();
+        bindEvents();
+        refreshAll();
+        pullFromCloud(false);
+      });
+    })();
+  </script>
+</body>
+</html>
