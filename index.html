@@ -71,12 +71,11 @@
     /* Print Styling A4 */
     #print-area { display: none; }
     @media print {
-      @page { size: A4 portrait; margin: 9mm; }
-      body { background: #fff !important; }
+      body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
       .no-print { display: none !important; }
       #print-area { display: block !important; width: 100%; color: #000; }
-      table.ptbl { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 9pt; }
-      table.ptbl th, table.ptbl td { border: 1px solid #1e293b; padding: 5px 7px; }
+      table.ptbl { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 8.5pt; }
+      table.ptbl th, table.ptbl td { border: 1px solid #1e293b; padding: 4px 5px; }
       table.ptbl th { background: #e2e8f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       table.opr-tbl { width: 100%; border-collapse: collapse; font-size: 8.8pt; line-height: 1.32; }
       table.opr-tbl th, table.opr-tbl td { border: 1.5px solid #0f172a; padding: 5px 8px; vertical-align: top; }
@@ -84,6 +83,7 @@
       .opr-banner { background: linear-gradient(90deg, #0f172a, #1d4ed8) !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
+  <style id="dynamic-print-page-style"></style>
 </head>
 <body class="min-h-screen flex text-slate-900">
 
@@ -237,7 +237,7 @@
         </div>
       </section>
 
-      <!-- ==================== 2. REKOD KEHADIRAN (TANPA WAKIL SEKOLAH) ==================== -->
+      <!-- ==================== 2. REKOD KEHADIRAN ==================== -->
       <section id="view-kehadiran" class="mod-section hidden space-y-5">
         <div class="bg-white border-2 border-indigo-100 rounded-2xl p-5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b-2 border-indigo-50">
@@ -247,9 +247,32 @@
             </div>
             <div class="flex flex-wrap gap-2">
               <button type="button" id="att-all-hadir" class="bg-emerald-600 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">✅ Tanda Semua Hadir</button>
-              <button type="button" id="att-print" class="bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">🖨️ Cetak Laporan Kehadiran A4</button>
+              <button type="button" id="att-print" class="bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">🖨️ Cetak Harian A4</button>
               <button type="button" id="att-save" class="bg-blue-600 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">💾 Simpan Rekod</button>
             </div>
+          </div>
+
+          <!-- Bar Cetak Kehadiran Bulanan (A4 Landscape) -->
+          <div class="bg-emerald-50/80 border-2 border-emerald-200 rounded-2xl p-3.5 mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="text-xs font-black uppercase text-emerald-950">🗓️ Cetakan Kehadiran Bulanan:</span>
+              <select id="att-print-bulan" class="bg-white border-2 border-emerald-300 rounded-xl px-3 py-1.5 text-xs font-black text-emerald-950">
+                <option value="01">Januari</option>
+                <option value="02">Februari</option>
+                <option value="03">Mac</option>
+                <option value="04">April</option>
+                <option value="05">Mei</option>
+                <option value="06">Jun</option>
+                <option value="07">Julai</option>
+                <option value="08">Ogos</option>
+                <option value="09">September</option>
+                <option value="10">Oktober</option>
+                <option value="11">November</option>
+                <option value="12">Disember</option>
+              </select>
+              <span class="text-[11px] font-semibold text-emerald-800">(Berdasarkan kelas dipilih di bawah &amp; semua tarikh direkod dalam bulan tersebut)</span>
+            </div>
+            <button type="button" id="att-print-monthly" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-xs font-black shadow">🖨️ Cetak Rekod Kehadiran Bulanan</button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
@@ -443,9 +466,35 @@
               <button type="button" data-tp="TD" class="pbd-bulk-tp tp-pill-td active px-3.5 py-1.5 rounded-xl text-xs font-black">TD</button>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" id="pbd-print" class="bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow">🖨️ Cetak Pelaporan PBD A4</button>
               <button type="button" id="pbd-save" class="bg-blue-600 text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow">💾 Simpan Pentaksiran PBD</button>
             </div>
+          </div>
+
+          <!-- Bar Cetak Pelaporan PBD Ikut Bab/SK atau Bulan (A4 Landscape) -->
+          <div class="bg-amber-50/90 border-2 border-amber-300 rounded-2xl p-3.5 mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="text-xs font-black uppercase text-amber-950">🖨️ Cetakan Matriks PBD (A4 Landscape):</span>
+              <select id="pbd-print-mode" class="bg-white border-2 border-amber-400 rounded-xl px-3 py-1.5 text-xs font-black text-indigo-950">
+                <option value="sk">Ikut Bab / Standard Kandungan (SK) Semasa</option>
+                <option value="bulan">Ikut Bulan Rekod Pentaksiran</option>
+                <option value="semua">Semua Rekod Disimpan Kelas Ini</option>
+              </select>
+              <select id="pbd-print-bulan" class="bg-white border-2 border-amber-400 rounded-xl px-3 py-1.5 text-xs font-black text-indigo-950">
+                <option value="01">Januari</option>
+                <option value="02">Februari</option>
+                <option value="03">Mac</option>
+                <option value="04">April</option>
+                <option value="05">Mei</option>
+                <option value="06">Jun</option>
+                <option value="07">Julai</option>
+                <option value="08">Ogos</option>
+                <option value="09">September</option>
+                <option value="10">Oktober</option>
+                <option value="11">November</option>
+                <option value="12">Disember</option>
+              </select>
+            </div>
+            <button type="button" id="pbd-print" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-xs font-black shadow">🖨️ Cetak Laporan PBD (A4)</button>
           </div>
 
           <div class="overflow-x-auto bg-white border-2 border-amber-200 rounded-2xl">
@@ -2237,7 +2286,8 @@
       }
 
       function printOprDocument(opr) {
-        const photos = (opr.photos || []).filter(Boolean);
+        const dynStyle = document.getElementById("dynamic-print-page-style");
+        if (dynStyle) dynStyle.textContent = "@page { size: A4 portrait; margin: 9mm; }";
         const fotoCells = [0, 1, 2].map(idx => {
           const src = (opr.photos || [])[idx];
           if (src) {
@@ -2250,7 +2300,6 @@
 
         const html = `
           <div style="font-family:Inter,Arial,sans-serif;color:#0f172a;">
-            <!-- Header Rasmi SMK Bidor -->
             <div class="opr-banner" style="padding:10px 14px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 <div style="width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #facc15;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
@@ -2272,7 +2321,6 @@
               </div>
             </div>
 
-            <!-- Jadual Utama OPR -->
             <table class="opr-tbl">
               <tr>
                 <th style="width:24%;text-align:left;">UNIT</th>
@@ -2314,7 +2362,6 @@
               </tr>
             </table>
 
-            <!-- Tandatangan Penyedia -->
             <div style="margin-top:10px;display:flex;justify-content:flex-end;">
               <div style="width:290px;font-size:8.5pt;line-height:1.35;">
                 <div>Disediakan oleh,</div>
@@ -2351,28 +2398,343 @@
         `).join("");
       }
 
-      // ==================== CETAKAN A4 UMUM ====================
-      function printReport(title, subtitle, tableHtml) {
+      // ==================== CETAKAN A4 UMUM & LANDSCAPE ====================
+      const NAMA_BULAN = {
+        "01": "JANUARI", "02": "FEBRUARI", "03": "MAC", "04": "APRIL",
+        "05": "MEI", "06": "JUN", "07": "JULAI", "08": "OGOS",
+        "09": "SEPTEMBER", "10": "OKTOBER", "11": "NOVEMBER", "12": "DISEMBER"
+      };
+
+      function printReport(title, subtitle, tableHtml, isLandscape) {
+        const dynStyle = document.getElementById("dynamic-print-page-style");
+        if (dynStyle) {
+          dynStyle.textContent = isLandscape
+            ? "@page { size: A4 landscape; margin: 8mm; }"
+            : "@page { size: A4 portrait; margin: 9mm; }";
+        }
         const area = document.getElementById("print-area");
         area.innerHTML = `
-          <div style="border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+          <div style="border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
             <div>
-              <div style="font-size:13pt;font-weight:900;">SEKOLAH MENENGAH KEBANGSAAN BIDOR</div>
-              <div style="font-size:10pt;font-weight:700;">${esc(title)}</div>
-              <div style="font-size:8.5pt;color:#334155;">${esc(subtitle)}</div>
+              <div style="font-size:12pt;font-weight:900;">SEKOLAH MENENGAH KEBANGSAAN BIDOR</div>
+              <div style="font-size:9.5pt;font-weight:800;color:#1e3a8a;">${esc(title)}</div>
+              <div style="font-size:8pt;color:#334155;font-weight:600;">${esc(subtitle)}</div>
             </div>
-            <div style="text-align:right;font-size:8.5pt;">
-              <div><strong>Guru:</strong> ${GURU}</div>
-              <div><strong>Sesi:</strong> ${state.activeYear}</div>
+            <div style="text-align:right;font-size:8pt;line-height:1.35;">
+              <div><strong>Guru Mata Pelajaran:</strong> ${GURU}</div>
+              <div><strong>Sesi Akademik:</strong> ${state.activeYear} • <strong>Tarikh Cetak:</strong> ${new Date().toLocaleDateString("ms-MY")}</div>
             </div>
           </div>
           ${tableHtml}
-          <div style="margin-top:24px;font-size:8.5pt;display:flex;justify-content:space-between;">
-            <div>Disediakan oleh: <strong>${GURU}</strong></div>
-            <div>Tarikh Cetakan: ${new Date().toLocaleDateString("ms-MY")}</div>
+          <div style="margin-top:18px;font-size:8pt;display:flex;justify-content:space-between;align-items:flex-end;">
+            <div style="width:260px;">
+              <div>Disediakan oleh,</div>
+              <div style="height:24px;border-bottom:1px dotted #334155;margin-bottom:3px;"></div>
+              <div style="font-weight:800;">${GURU}</div>
+              <div>Guru Sains / Ketua Panitia Sains, SMK Bidor</div>
+            </div>
+            <div style="width:240px;">
+              <div>Disahkan oleh,</div>
+              <div style="height:24px;border-bottom:1px dotted #334155;margin-bottom:3px;"></div>
+              <div style="font-weight:800;">Pengetua / PK Pentadbiran</div>
+              <div>SMK Bidor, Perak</div>
+            </div>
           </div>
         `;
-        window.print();
+        setTimeout(() => { window.print(); }, 60);
+      }
+
+      function mapAttendanceCode(rec) {
+        if (!rec) return "-";
+        const note = (rec.note || "").toUpperCase();
+        if (rec.status === "Hadir") {
+          if (note.includes("WAKIL") || note.includes("KOKO") || note.includes("SUKAN") || note.includes("PROGRAM")) return "L";
+          return "H";
+        }
+        if (note.includes("SAKIT") || note.includes("MC") || note.includes("HOSPITAL")) return "S";
+        if (note.includes("KENYATAAN") || note.includes("URUSAN") || note.includes("CUTI")) return "K";
+        return "TH";
+      }
+
+      function printMonthlyAttendance() {
+        const kelas = document.getElementById("att-kelas").value;
+        const bulan = document.getElementById("att-print-bulan").value;
+        const namaBulan = NAMA_BULAN[bulan] || bulan;
+        const students = getClasses()[kelas] || [];
+
+        if (!kelas || students.length === 0) {
+          showToast("Tiada senarai murid bagi kelas ini untuk dicetak.");
+          return;
+        }
+
+        const prefix = `${state.activeYear}-${bulan}`;
+        let monthRecords = (state.attendance || [])
+          .filter(a => a.year === state.activeYear && a.kelas === kelas && String(a.tarikh || "").startsWith(prefix))
+          .sort((a, b) => String(a.tarikh).localeCompare(String(b.tarikh)));
+
+        const curTarikh = document.getElementById("att-tarikh").value || todayISO();
+        if (monthRecords.length === 0 && curTarikh.startsWith(prefix)) {
+          const draftMap = {};
+          students.forEach(s => { draftMap[s.ic] = Object.assign({}, attDraft[s.ic] || { status: "Hadir", note: "" }); });
+          monthRecords = [{
+            year: state.activeYear,
+            kelas,
+            tarikh: curTarikh,
+            masa: document.getElementById("att-mula").value + " - " + document.getElementById("att-tamat").value,
+            records: draftMap
+          }];
+        }
+
+        const dateHeaders = monthRecords.length > 0
+          ? monthRecords.map(r => {
+              const parts = String(r.tarikh).split("-");
+              const ddmm = parts.length === 3 ? `${parts[2]}/${parts[1]}` : r.tarikh;
+              return `<th style="text-align:center;min-width:26px;font-size:7.5pt;">${esc(ddmm)}</th>`;
+            }).join("")
+          : `<th style="text-align:center;font-size:7.5pt;">Tiada Rekod Tarikh</th>`;
+
+        const rows = students.map((s, idx) => {
+          let totHadir = 0;
+          let totTidak = 0;
+          const cells = monthRecords.length > 0
+            ? monthRecords.map(r => {
+                const rec = (r.records || {})[s.ic];
+                const code = mapAttendanceCode(rec);
+                if (code === "H" || code === "L") totHadir++;
+                else if (code === "TH" || code === "S" || code === "K") totTidak++;
+                const bg = (code === "TH" || code === "S" || code === "K") ? "background:#fee2e2;color:#991b1b;font-weight:800;" : "font-weight:700;";
+                return `<td style="text-align:center;font-size:7.5pt;${bg}">${code}</td>`;
+              }).join("")
+            : `<td style="text-align:center;">-</td>`;
+
+          const totalSesi = totHadir + totTidak;
+          const pct = totalSesi > 0 ? Math.round((totHadir / totalSesi) * 100) + "%" : "100%";
+
+          return `
+            <tr>
+              <td style="text-align:center;font-size:7.5pt;">${idx + 1}</td>
+              <td style="font-weight:700;font-size:7.5pt;white-space:nowrap;">${esc(s.nama)}</td>
+              ${cells}
+              <td style="text-align:center;font-weight:800;color:#065f46;font-size:7.5pt;">${totHadir}</td>
+              <td style="text-align:center;font-weight:800;color:#991b1b;font-size:7.5pt;">${totTidak}</td>
+              <td style="text-align:center;font-weight:900;font-size:7.5pt;">${pct}</td>
+            </tr>
+          `;
+        }).join("");
+
+        const legendHtml = `
+          <div style="margin-top:6px;font-size:7.5pt;color:#1e293b;">
+            <strong>Petunjuk Kod Kehadiran:</strong>
+            <strong>H</strong> = Hadir &nbsp;|&nbsp;
+            <strong>L</strong> = Hadir (Aktiviti Luar / Wakil Sekolah) &nbsp;|&nbsp;
+            <strong>TH</strong> = Tidak Hadir &nbsp;|&nbsp;
+            <strong>S</strong> = Cuti Sakit &nbsp;|&nbsp;
+            <strong>K</strong> = Tidak Hadir Bersebab / Kenyataan &nbsp;|&nbsp;
+            <strong>Jumlah Sesi Direkod:</strong> ${monthRecords.length} hari
+          </div>
+        `;
+
+        const tableHtml = `
+          <table class="ptbl" style="font-size:7.5pt;">
+            <thead>
+              <tr>
+                <th style="width:26px;text-align:center;">Bil</th>
+                <th style="text-align:left;">Nama Penuh Murid</th>
+                ${dateHeaders}
+                <th style="width:42px;text-align:center;">Hadir</th>
+                <th style="width:42px;text-align:center;">T.Hadir</th>
+                <th style="width:46px;text-align:center;">% Hadir</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          ${legendHtml}
+        `;
+
+        printReport(
+          `REKOD KEHADIRAN BULANAN MATA PELAJARAN SAINS — BULAN ${namaBulan} ${state.activeYear}`,
+          `Kelas: ${kelas} | Bilangan Murid: ${students.length} orang | Bilangan Pertemuan Direkod: ${monthRecords.length}`,
+          tableHtml,
+          true
+        );
+      }
+
+      function tpToNumeric(tp) {
+        if (!tp) return null;
+        const m = String(tp).match(/TP\s*([1-6])/i);
+        return m ? Number(m[1]) : null;
+      }
+
+      function printPbdMatrix() {
+        const kelas = document.getElementById("pbd-kelas").value;
+        if (!kelas) {
+          showToast("Sila pilih Kelas terlebih dahulu sebelum mencetak laporan PBD.");
+          return;
+        }
+        const students = getClasses()[kelas] || [];
+        if (students.length === 0) {
+          showToast("Tiada senarai murid dalam kelas ini.");
+          return;
+        }
+
+        const subjek = document.getElementById("pbd-subjek").value;
+        const skIdx = Number(document.getElementById("pbd-sk").value) || 0;
+        const skObj = (DSKP_DATA[subjek] || [])[skIdx];
+        const skText = skObj ? skObj.sk : "";
+        const mode = document.getElementById("pbd-print-mode").value;
+        const bulan = document.getElementById("pbd-print-bulan").value;
+        const namaBulan = NAMA_BULAN[bulan] || bulan;
+
+        let filtered = (state.pbd || []).filter(p => p.year === state.activeYear && p.kelas === kelas);
+        let filterLabel = "";
+
+        if (mode === "sk") {
+          filtered = filtered.filter(p => p.sk === skText);
+          filterLabel = `Standard Kandungan (SK): ${skText}`;
+        } else if (mode === "bulan") {
+          const prefix = `${state.activeYear}-${bulan}`;
+          filtered = filtered.filter(p => String(p.tarikh || "").startsWith(prefix));
+          filterLabel = `Bulan Pentaksiran: ${namaBulan} ${state.activeYear}`;
+        } else {
+          filterLabel = `Semua Pentaksiran Direkod (${subjek})`;
+        }
+
+        filtered = filtered.slice().sort((a, b) => String(a.tarikh).localeCompare(String(b.tarikh)));
+
+        if (filtered.length === 0) {
+          const curScores = {};
+          students.forEach(s => { curScores[s.nama] = pbdDraft[s.ic] || "TP 4"; });
+          const checkedSps = Array.from(document.querySelectorAll(".pbd-sp-chk:checked")).map(c => c.value);
+          filtered = [{
+            year: state.activeYear,
+            tarikh: document.getElementById("pbd-tarikh").value || todayISO(),
+            subjek,
+            sk: skText || "Pentaksiran Semasa",
+            sps: checkedSps,
+            kemahiran: document.getElementById("pbd-kemahiran").value,
+            kelas,
+            scores: curScores
+          }];
+        }
+
+        const colHeaders = filtered.map((rec, i) => {
+          const skCode = String(rec.sk || "").split(" ")[0] || `P${i + 1}`;
+          const spCodes = (rec.sps || []).map(sp => String(sp).split(" ")[0]).join(", ");
+          const parts = String(rec.tarikh || "").split("-");
+          const dStr = parts.length === 3 ? `${parts[2]}/${parts[1]}` : rec.tarikh;
+          return `<th style="text-align:center;font-size:7pt;min-width:52px;">
+            <div>${esc(skCode)}</div>
+            ${spCodes ? `<div style="font-size:6.5pt;font-weight:600;color:#1e3a8a;">SP: ${esc(spCodes)}</div>` : ""}
+            <div style="font-size:6.5pt;font-weight:500;">(${esc(dStr)})</div>
+          </th>`;
+        }).join("");
+
+        const rows = students.map((s, idx) => {
+          const nums = [];
+          const cells = filtered.map(rec => {
+            const val = (rec.scores || {})[s.nama] || "-";
+            const n = tpToNumeric(val);
+            if (n !== null) nums.push(n);
+            const bg = val === "TD" ? "background:#ffe4e6;color:#9f1239;" : (n >= 5 ? "background:#dcfce7;color:#166534;" : "");
+            return `<td style="text-align:center;font-weight:800;font-size:7.5pt;${bg}">${esc(val)}</td>`;
+          }).join("");
+
+          const tpMax = nums.length > 0 ? "TP " + Math.max(...nums) : "TD";
+          const tpAvg = nums.length > 0 ? "TP " + Math.round(nums.reduce((a, b) => a + b, 0) / nums.length) : "TD";
+
+          return `
+            <tr>
+              <td style="text-align:center;font-size:7.5pt;">${idx + 1}</td>
+              <td style="font-weight:700;font-size:7.5pt;white-space:nowrap;">${esc(s.nama)}</td>
+              ${cells}
+              <td style="text-align:center;font-weight:900;background:#eff6ff;color:#1e40af;font-size:7.5pt;">${tpMax}</td>
+              <td style="text-align:center;font-weight:900;background:#fefce8;color:#854d0e;font-size:7.5pt;">${tpAvg}</td>
+            </tr>
+          `;
+        }).join("");
+
+        const tpCounts = { "TP 1": 0, "TP 2": 0, "TP 3": 0, "TP 4": 0, "TP 5": 0, "TP 6": 0, "TD": 0 };
+        students.forEach(s => {
+          const nums = [];
+          filtered.forEach(rec => {
+            const n = tpToNumeric((rec.scores || {})[s.nama]);
+            if (n !== null) nums.push(n);
+          });
+          const best = nums.length > 0 ? "TP " + Math.max(...nums) : "TD";
+          if (tpCounts[best] !== undefined) tpCounts[best]++;
+        });
+
+        const totalMurid = students.length || 1;
+        const analisisHtml = `
+          <div style="margin-top:8px;">
+            <div style="font-size:7.5pt;font-weight:900;color:#0f172a;margin-bottom:3px;">ANALISIS PENGUASAAN KESELURUHAN MURID (BERDASARKAN TP TERTINGGI)</div>
+            <table class="ptbl" style="font-size:7pt;margin-top:0;">
+              <thead>
+                <tr>
+                  <th style="text-align:center;">Tahap Penguasaan</th>
+                  <th style="text-align:center;">TP 1</th>
+                  <th style="text-align:center;">TP 2</th>
+                  <th style="text-align:center;">TP 3</th>
+                  <th style="text-align:center;">TP 4</th>
+                  <th style="text-align:center;">TP 5</th>
+                  <th style="text-align:center;">TP 6</th>
+                  <th style="text-align:center;">TD</th>
+                  <th style="text-align:center;">Menguasai (TP 3–TP 6)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:800;text-align:center;">Bilangan Murid</td>
+                  <td style="text-align:center;font-weight:700;">${tpCounts["TP 1"]}</td>
+                  <td style="text-align:center;font-weight:700;">${tpCounts["TP 2"]}</td>
+                  <td style="text-align:center;font-weight:700;">${tpCounts["TP 3"]}</td>
+                  <td style="text-align:center;font-weight:700;">${tpCounts["TP 4"]}</td>
+                  <td style="text-align:center;font-weight:700;">${tpCounts["TP 5"]}</td>
+                  <td style="text-align:center;font-weight:700;">${tpCounts["TP 6"]}</td>
+                  <td style="text-align:center;font-weight:700;">${tpCounts["TD"]}</td>
+                  <td style="text-align:center;font-weight:900;color:#166534;">${tpCounts["TP 3"] + tpCounts["TP 4"] + tpCounts["TP 5"] + tpCounts["TP 6"]} / ${students.length}</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:800;text-align:center;">Peratus (%)</td>
+                  <td style="text-align:center;">${Math.round((tpCounts["TP 1"] / totalMurid) * 100)}%</td>
+                  <td style="text-align:center;">${Math.round((tpCounts["TP 2"] / totalMurid) * 100)}%</td>
+                  <td style="text-align:center;">${Math.round((tpCounts["TP 3"] / totalMurid) * 100)}%</td>
+                  <td style="text-align:center;">${Math.round((tpCounts["TP 4"] / totalMurid) * 100)}%</td>
+                  <td style="text-align:center;">${Math.round((tpCounts["TP 5"] / totalMurid) * 100)}%</td>
+                  <td style="text-align:center;">${Math.round((tpCounts["TP 6"] / totalMurid) * 100)}%</td>
+                  <td style="text-align:center;">${Math.round((tpCounts["TD"] / totalMurid) * 100)}%</td>
+                  <td style="text-align:center;font-weight:900;color:#166534;">${Math.round(((tpCounts["TP 3"] + tpCounts["TP 4"] + tpCounts["TP 5"] + tpCounts["TP 6"]) / totalMurid) * 100)}%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        const tableHtml = `
+          <table class="ptbl" style="font-size:7.5pt;">
+            <thead>
+              <tr>
+                <th style="width:26px;text-align:center;">Bil</th>
+                <th style="text-align:left;">Nama Penuh Murid</th>
+                ${colHeaders}
+                <th style="width:58px;text-align:center;">TP Tertinggi</th>
+                <th style="width:54px;text-align:center;">TP Purata</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          ${analisisHtml}
+          <div style="margin-top:6px;font-size:7.5pt;color:#1e293b;">
+            <strong>Petunjuk Tahap Penguasaan:</strong> TP 1 (Tahu) • TP 2 (Tahu &amp; Faham) • TP 3 (Tahu, Faham &amp; Boleh Buat) • TP 4 (Beradab) • TP 5 (Beradab Terpuji) • TP 6 (Beradab Mithali) • TD (Tidak Ditaksir)
+          </div>
+        `;
+
+        printReport(
+          `PELAPORAN PENTAKSIRAN BILIK DARJAH (PBD) — ${subjek}`,
+          `Kelas: ${kelas} | ${filterLabel} | Bilangan Murid: ${students.length} orang`,
+          tableHtml,
+          true
+        );
       }
 
       // ==================== EVENT BINDINGS ====================
@@ -2532,8 +2894,9 @@
             const d = attDraft[s.ic] || { status: "Hadir", note: "" };
             return `<tr><td style="text-align:center;">${i + 1}</td><td>${esc(s.nama)}</td><td>${esc(s.ic)}</td><td>${esc(d.status)}</td><td>${esc(d.note)}</td></tr>`;
           }).join("");
-          printReport(`REKOD KEHADIRAN HARIAN SAINS — ${kelas}`, `Tarikh: ${tarikh}`, `<table class="ptbl"><thead><tr><th>Bil</th><th>Nama Murid</th><th>No. IC</th><th>Status</th><th>Catatan</th></tr></thead><tbody>${rows}</tbody></table>`);
+          printReport(`REKOD KEHADIRAN HARIAN SAINS — ${kelas}`, `Tarikh: ${tarikh}`, `<table class="ptbl"><thead><tr><th>Bil</th><th>Nama Murid</th><th>No. IC</th><th>Status</th><th>Catatan</th></tr></thead><tbody>${rows}</tbody></table>`, false);
         });
+        document.getElementById("att-print-monthly").addEventListener("click", printMonthlyAttendance);
 
         // Reward Board
         document.querySelectorAll(".gtab-btn").forEach(btn => {
@@ -2707,16 +3070,7 @@
           saveState();
           renderPbdHistory();
         });
-        document.getElementById("pbd-print").addEventListener("click", () => {
-          const kelas = document.getElementById("pbd-kelas").value || "-";
-          const subjek = document.getElementById("pbd-subjek").value;
-          const skIdx = Number(document.getElementById("pbd-sk").value) || 0;
-          const skObj = (DSKP_DATA[subjek] || [])[skIdx];
-          const kemahiran = document.getElementById("pbd-kemahiran").value;
-          const students = getClasses()[kelas] || [];
-          const rows = students.map((s, i) => `<tr><td style="text-align:center;">${i + 1}</td><td>${esc(s.nama)}</td><td style="text-align:center;font-weight:bold;">${esc(pbdDraft[s.ic] || "TP 4")}</td></tr>`).join("");
-          printReport(`PELAPORAN PENTAKSIRAN BILIK DARJAH (PBD) — ${subjek}`, `Kelas: ${kelas} | SK: ${skObj ? skObj.sk : "-"} | Kemahiran: ${kemahiran}`, `<table class="ptbl"><thead><tr><th>Bil</th><th>Nama Penuh Murid</th><th>Tahap Penguasaan</th></tr></thead><tbody>${rows}</tbody></table>`);
-        });
+        document.getElementById("pbd-print").addEventListener("click", printPbdMatrix);
 
         // Peperiksaan
         document.getElementById("exam-kelas").addEventListener("change", renderExamTable);
@@ -2760,7 +3114,7 @@
             const grd = hasMark ? calcGrade(tot) : "-";
             return `<tr><td style="text-align:center;">${i + 1}</td><td>${esc(s.nama)}</td><td style="text-align:center;">${hasMark ? asalNum : "-"}</td>${bonusHidden ? "" : `<td style="text-align:center;">${bonusNum}</td>`}<td style="text-align:center;font-weight:bold;">${tot}</td><td style="text-align:center;font-weight:bold;">${grd}</td></tr>`;
           }).join("");
-          printReport(`KEPUTUSAN ${jenis.toUpperCase()} — ${kelas}`, `Mata Pelajaran: Sains`, `<table class="ptbl"><thead><tr><th>Bil</th><th>Nama Murid</th><th>Markah Asal</th>${bonusHidden ? "" : "<th>Bonus</th>"}<th>Jumlah</th><th>Gred</th></tr></thead><tbody>${rows}</tbody></table>`);
+          printReport(`KEPUTUSAN ${jenis.toUpperCase()} — ${kelas}`, `Mata Pelajaran: Sains`, `<table class="ptbl"><thead><tr><th>Bil</th><th>Nama Murid</th><th>Markah Asal</th>${bonusHidden ? "" : "<th>Bonus</th>"}<th>Jumlah</th><th>Gred</th></tr></thead><tbody>${rows}</tbody></table>`, false);
         });
 
         // Semakan Latihan
@@ -2792,7 +3146,7 @@
             const d = latDraft[s.ic] || { status: "Hantar & Lengkap", note: "" };
             return `<tr><td style="text-align:center;">${i + 1}</td><td>${esc(s.nama)}</td><td>${esc(d.status)}</td><td>${esc(d.note)}</td></tr>`;
           }).join("");
-          printReport(`SEMAKAN BUKU LATIHAN — ${kelas}`, `Tajuk: ${tajuk}`, `<table class="ptbl"><thead><tr><th>Bil</th><th>Nama Murid</th><th>Status</th><th>Catatan</th></tr></thead><tbody>${rows}</tbody></table>`);
+          printReport(`SEMAKAN BUKU LATIHAN — ${kelas}`, `Tajuk: ${tajuk}`, `<table class="ptbl"><thead><tr><th>Bil</th><th>Nama Murid</th><th>Status</th><th>Catatan</th></tr></thead><tbody>${rows}</tbody></table>`, false);
         });
 
         // Bahan PdPc
@@ -2924,7 +3278,7 @@
         document.getElementById("btn-hc-print").addEventListener("click", () => {
           const hcs = state.panitiaHc.filter(h => h.year === state.activeYear);
           const rows = hcs.map(h => `<tr><td>${esc(h.ting)}</td><td>${esc(h.tov)}</td><td>${esc(h.otr1)}</td><td>${esc(h.otr2)}</td><td>${esc(h.etr)}</td></tr>`).join("");
-          printReport("REKOD HEADCOUNT PANITIA SAINS", `Sesi ${state.activeYear}`, `<table class="ptbl"><thead><tr><th>Tingkatan</th><th>TOV</th><th>OTR1</th><th>OTR2</th><th>ETR</th></tr></thead><tbody>${rows}</tbody></table>`);
+          printReport("REKOD HEADCOUNT PANITIA SAINS", `Sesi ${state.activeYear}`, `<table class="ptbl"><thead><tr><th>Tingkatan</th><th>TOV</th><th>OTR1</th><th>OTR2</th><th>ETR</th></tr></thead><tbody>${rows}</tbody></table>`, false);
         });
 
         // 8.3 Dialog Prestasi
@@ -2953,7 +3307,7 @@
         document.getElementById("dp-print").addEventListener("click", () => {
           const dps = state.panitiaDp.filter(d => d.year === state.activeYear);
           const rows = dps.map(d => `<tr><td>${esc(d.tajuk)}</td><td>${esc(d.isu)}</td><td>${esc(d.punca)}</td><td>${esc(d.intervensi)}</td></tr>`).join("");
-          printReport("LAPORAN DIALOG PRESTASI PANITIA SAINS", `Sesi ${state.activeYear}`, `<table class="ptbl"><thead><tr><th>Siri</th><th>Isu</th><th>Punca</th><th>Intervensi</th></tr></thead><tbody>${rows}</tbody></table>`);
+          printReport("LAPORAN DIALOG PRESTASI PANITIA SAINS", `Sesi ${state.activeYear}`, `<table class="ptbl"><thead><tr><th>Siri</th><th>Isu</th><th>Punca</th><th>Intervensi</th></tr></thead><tbody>${rows}</tbody></table>`, false);
         });
 
         // 8.4 Takwim
@@ -3073,19 +3427,17 @@
           document.getElementById("plc-unit").value = "PANITIA SAINS SMK BIDOR";
           document.getElementById("plc-huraian").value = `Taklimat dan perkongsian profesional bagi ${tajuk} yang menerangkan kefahaman sesi pembelajaran, kandungan kurikulum dan matlamat dasar baharu untuk pengajaran dan pembelajaran Sains yang berkesan.`;
           document.getElementById("plc-sasaran").value = "1. Ketua Panitia (Sains)\n2. Semua Ahli Panitia (Sains)";
-          document.getElementById("plc-objektif").value = `1. KEFAHAMAN - Memahami matlamat dan dasar kandungan pelaksanaan ${tajuk}.\n2. PENYELARASAN - Menyelaras pelaksanaan kurikulum dengan memfokuskan kompetensi dan pembelajaran berpusatkan murid.\n3. ASPIRASI NEGARA - Menyokong aspirasi pendidikan negara untuk melahirkan murid berketerampilan berbahasa dan berfikiran kritis secara holistik.\n4. PENTAKSIRAN - Memberikan panduan kaedah pentaksiran bilik darjah (PBD) yang sesuai dan berkesan.`;
-          document.getElementById("plc-refleksi").value = "Perkongsian ini menjadi asas yang kukuh kepada persediaan panitia untuk merancang PdP yang lebih terarah serta menyokong pembentukan karakter dan kemenjadian murid.";
-          document.getElementById("plc-cadangan").value = "1. Guru perlu sama-sama belajar, menguasai dan menjayakan dasar kurikulum baharu secara terbuka dan kolaboratif.\n2. Guru perlu diberikan pendedahan secara berterusan supaya lebih mahir menjalankan aktiviti di dalam kelas atau di luar kelas.";
-          showToast("Templat penulisan OPR PLC rasmi berjaya dijana!");
+          document.getElementById("plc-objektif").value = `1. KEFAHAMAN - Memahami matlamat dan dasar kandungan kurikulum serta pedagogi terkini Sains.\n2. PENYELARASAN - Menyelaras pelaksanaan PdP yang memfokuskan kompetensi dan pembelajaran berpusatkan murid.\n3. ASPIRASI NEGARA - Menyokong aspirasi pendidikan negara untuk melahirkan murid berfikiran kritis dan saintifik.\n4. PENTAKSIRAN - Memberikan panduan kaedah pentaksiran bilik darjah (PBD) yang tepat dan selaras.`;
+          document.getElementById("plc-refleksi").value = "Perkongsian ini menjadi asas yang kukuh kepada persediaan panitia untuk merancang PdP yang lebih terarah serta menyokong pembentukan karakter murid.";
+          document.getElementById("plc-cadangan").value = "1. Guru perlu terus bekerjasama, menguasai dan menjayakan amalan terbaik PdP Sains secara terbuka.\n2. Pendedahan dan bimbingan berterusan perlu dilaksanakan agar guru lebih mahir menjalankan aktiviti inkuiri di dalam atau di luar makmal.";
         });
 
         document.getElementById("plc-save").addEventListener("click", () => {
           const opr = getCurrentOprData();
-          if (!opr.tajuk) return;
           state.panitiaPlc.unshift(opr);
           saveState();
           renderPanitiaAll();
-          showToast("Laporan OPR PLC (berserta gambar) berjaya disimpan & dihantar ke Cloud!");
+          showToast("Rekod OPR PLC & gambar berjaya disimpan dan dihantar ke Cloud!");
         });
 
         document.getElementById("plc-print-opr").addEventListener("click", () => {
@@ -3094,37 +3446,38 @@
 
         document.getElementById("plc-list").addEventListener("click", e => {
           const yrList = state.panitiaPlc.filter(p => p.year === state.activeYear);
-          const loadBtn = e.target.closest(".plc-load");
-          if (loadBtn) {
-            const p = yrList[Number(loadBtn.dataset.idx)];
-            if (!p) return;
-            document.getElementById("plc-unit").value = p.unit || "PANITIA SAINS SMK BIDOR";
-            document.getElementById("plc-tajuk").value = p.tajuk || "";
-            document.getElementById("plc-tarikh-masa").value = p.tarikhMasa || "";
-            document.getElementById("plc-tempat").value = p.tempat || "";
-            document.getElementById("plc-huraian").value = p.huraian || "";
-            document.getElementById("plc-sasaran").value = p.sasaran || "";
-            document.getElementById("plc-objektif").value = p.objektif || "";
-            document.getElementById("plc-refleksi").value = p.refleksi || "";
-            document.getElementById("plc-cadangan").value = p.cadangan || "";
-            document.getElementById("plc-tarikh-sedia").value = p.tarikhSedia || "";
-            plcPhotosDraft = [(p.photos || [])[0] || "", (p.photos || [])[1] || "", (p.photos || [])[2] || ""];
-            renderPlcPhotoPreviews();
-            showToast("Rekod OPR dimuatkan ke dalam borang suntingan.");
-            return;
-          }
-          const prtBtn = e.target.closest(".plc-print-saved");
-          if (prtBtn) {
-            const p = yrList[Number(prtBtn.dataset.idx)];
-            if (p) printOprDocument(p);
-            return;
-          }
           const delBtn = e.target.closest(".plc-del");
           if (delBtn) {
             const target = yrList[Number(delBtn.dataset.idx)];
             state.panitiaPlc = state.panitiaPlc.filter(p => p !== target);
             saveState();
             renderPanitiaAll();
+            return;
+          }
+          const loadBtn = e.target.closest(".plc-load");
+          if (loadBtn) {
+            const target = yrList[Number(loadBtn.dataset.idx)];
+            if (!target) return;
+            document.getElementById("plc-unit").value = target.unit || "";
+            document.getElementById("plc-tajuk").value = target.tajuk || "";
+            document.getElementById("plc-tarikh-masa").value = target.tarikhMasa || "";
+            document.getElementById("plc-tempat").value = target.tempat || "";
+            document.getElementById("plc-huraian").value = target.huraian || "";
+            document.getElementById("plc-sasaran").value = target.sasaran || "";
+            document.getElementById("plc-objektif").value = target.objektif || "";
+            document.getElementById("plc-refleksi").value = target.refleksi || "";
+            document.getElementById("plc-cadangan").value = target.cadangan || "";
+            document.getElementById("plc-tarikh-sedia").value = target.tarikhSedia || "";
+            plcPhotosDraft = (target.photos || ["", "", ""]).slice(0, 3);
+            while (plcPhotosDraft.length < 3) plcPhotosDraft.push("");
+            renderPlcPhotoPreviews();
+            showToast("Rekod OPR PLC dimuatkan ke borang!");
+            return;
+          }
+          const printBtn = e.target.closest(".plc-print-saved");
+          if (printBtn) {
+            const target = yrList[Number(printBtn.dataset.idx)];
+            if (target) printOprDocument(target);
           }
         });
 
@@ -3137,13 +3490,15 @@
           if (!classes[name]) classes[name] = [];
           ensureRewards();
           saveState();
-          refreshAll();
+          populateClassSelects();
+          document.getElementById("murid-kelas-sel").value = name;
+          renderMuridTable();
           document.getElementById("new-class-name").value = "";
         });
         document.getElementById("btn-add-murid").addEventListener("click", () => {
           const kelas = document.getElementById("murid-kelas-sel").value;
           const nama = document.getElementById("new-murid-name").value.trim().toUpperCase();
-          const ic = document.getElementById("new-murid-ic").value.trim() || String(Date.now());
+          const ic = document.getElementById("new-murid-ic").value.trim() || String(Date.now()).slice(-12);
           if (!kelas || !nama) return;
           getClasses()[kelas].push({ nama, ic });
           ensureRewards();
@@ -3164,18 +3519,16 @@
         document.getElementById("murid-import-file").addEventListener("change", e => {
           const file = e.target.files[0];
           if (!file || typeof XLSX === "undefined") return;
+          const kelas = document.getElementById("murid-kelas-sel").value;
           const reader = new FileReader();
           reader.onload = ev => {
             const wb = XLSX.read(ev.target.result, { type: "array" });
-            const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
-            const defKelas = document.getElementById("murid-kelas-sel").value;
+            const sheet = wb.Sheets[wb.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(sheet);
             rows.forEach((r, idx) => {
-              const nama = String(r.Nama || r["NAMA PENUH"] || r.NAMA || "").trim().toUpperCase();
-              const ic = String(r["No IC"] || r.IC || r["NO KP"] || (Date.now() + idx)).trim();
-              const kls = String(r.Kelas || r.KELAS || defKelas).trim().toUpperCase();
-              if (!nama) return;
-              if (!getClasses()[kls]) getClasses()[kls] = [];
-              getClasses()[kls].push({ nama, ic });
+              const nama = String(r.Nama || r.NAMA || r["Nama Murid"] || r["NAMA PENUH"] || Object.values(r)[0] || "").trim().toUpperCase();
+              const ic = String(r.IC || r["No IC"] || r["NO. KP"] || Object.values(r)[1] || (Date.now() + idx)).trim();
+              if (nama) getClasses()[kelas].push({ nama, ic });
             });
             ensureRewards();
             saveState();
@@ -3188,6 +3541,7 @@
       function refreshAll() {
         populateYearSelect();
         populateClassSelects();
+        updateDashboard();
         renderAttendanceTable();
         renderRewardBoard();
         renderPbdSkAndSp();
@@ -3197,20 +3551,25 @@
         renderPdpcGrid();
         renderPanitiaAll();
         renderMuridTable();
-        updateDashboard();
       }
 
-      document.addEventListener("DOMContentLoaded", () => {
-        const d = todayISO();
-        ["att-tarikh", "pbd-tarikh", "exam-tarikh", "lat-tarikh", "tak-tarikh", "min-tarikh", "kew-tarikh"].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.value = d;
-        });
-        loadState();
-        bindEvents();
-        refreshAll();
-        pullFromCloud(false);
-      });
+      // BOOTSTRAP
+      loadState();
+      const today = todayISO();
+      document.getElementById("att-tarikh").value = today;
+      document.getElementById("pbd-tarikh").value = today;
+      document.getElementById("exam-tarikh").value = today;
+      document.getElementById("lat-tarikh").value = today;
+      document.getElementById("tak-tarikh").value = today;
+      document.getElementById("min-tarikh").value = today;
+      document.getElementById("kew-tarikh").value = today;
+      const curMonth = today.slice(5, 7);
+      if (document.getElementById("att-print-bulan")) document.getElementById("att-print-bulan").value = curMonth;
+      if (document.getElementById("pbd-print-bulan")) document.getElementById("pbd-print-bulan").value = curMonth;
+      updateMasaTamat();
+      bindEvents();
+      refreshAll();
+      pullFromCloud(false);
     })();
   </script>
 </body>
